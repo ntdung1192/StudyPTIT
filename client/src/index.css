@@ -462,15 +462,210 @@ textarea {
 .notification-button {
   font-size: 1rem;
 }
-.notification-button i {
+.notification-button.is-open {
+  border-color: var(--blue);
+  background: #edf4ff;
+  color: var(--blue);
+}
+.nt-wrap {
+  position: relative;
+}
+.nt-badge {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 6px;
-  height: 6px;
-  border: 1px solid white;
-  border-radius: 50%;
-  background: #f07862;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.nt-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(520px, calc(100vh - 96px));
+  grid-template-rows: auto auto 1fr;
+  overflow: hidden;
+  border: 1px solid #e2e8f2;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 48px rgb(20 43 74 / 16%);
+}
+.nt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef2f8;
+}
+.nt-head > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nt-head strong {
+  color: var(--navy);
+  font-size: 0.94rem;
+}
+.nt-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.nt-refresh {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-refresh:hover:not(:disabled) {
+  background: #edf4ff;
+}
+.nt-refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.nt-alert {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 0.8rem;
+}
+.nt-body {
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.nt-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 20px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.nt-state p {
+  margin: 0;
+}
+.nt-group {
+  padding: 4px 0 8px;
+}
+.nt-group + .nt-group {
+  border-top: 1px solid #eef2f8;
+  padding-top: 10px;
+}
+.nt-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 16px 8px;
+  color: #8292a9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nt-group-head a {
+  color: var(--blue);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+}
+.nt-group-head a:hover {
+  text-decoration: underline;
+}
+.nt-danger-label {
+  color: var(--danger-text);
+}
+.nt-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nt-item {
+  padding: 8px 16px;
+  transition: background 120ms ease;
+}
+.nt-item:hover {
+  background: #f7faff;
+}
+.nt-item-link {
+  display: grid;
+  gap: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+.nt-item-link strong {
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nt-item-link span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.nt-item-link span.nt-danger-label {
+  color: var(--danger-text);
+}
+.nt-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nt-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.nt-btn-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.nt-btn-primary:hover:not(:disabled) {
+  background: #2467e6;
+}
+.nt-btn-danger {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 .topbar-avatar {
   width: 32px;
@@ -789,6 +984,13 @@ textarea {
   }
   .topbar-actions {
     gap: 10px;
+  }
+  .nt-popover {
+    position: fixed;
+    top: 66px;
+    right: 16px;
+    left: 16px;
+    width: auto;
   }
   .workspace-page {
     padding: 28px 18px 36px;

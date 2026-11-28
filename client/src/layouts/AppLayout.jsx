@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth';
 import { useUIStore } from '../store/useUIStore';
+import NotificationBell from './NotificationBell';
 
 const navigation = [
   { label: 'Tổng quan', to: '/dashboard', icon: '▦' },
@@ -136,13 +137,7 @@ export default function AppLayout() {
           </div>
           <div className="topbar-actions">
             <span className="today-label">{user?.name || 'Không gian của bạn'}</span>
-            <button
-              className="icon-button notification-button"
-              type="button"
-              aria-label="Thông báo"
-            >
-              ♧<i />
-            </button>
+            <NotificationBell />
             <span className="avatar topbar-avatar" title={user?.email || undefined}>
               {initials}
             </span>

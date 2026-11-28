@@ -7,6 +7,11 @@ import { Subject } from '../models/Subject.js';
 import { Task } from '../models/Task.js';
 import { asyncRoute, serialize } from '../lib/http.js';
 import { requireAuth } from '../middleware/auth.js';
+import {
+  buildAnalyticsSummary,
+  parseAnalyticsDays,
+  resolveAnalyticsRange,
+} from '../services/analytics.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -48,6 +53,50 @@ router.get(
         groupTaskCount,
       },
     });
+  })
+);
+
+router.get(
+  '/analytics',
+  asyncRoute(async (req, res) => {
+    const days = parseAnalyticsDays(req.query.days);
+    const timeZone = req.user.timeZone || 'Asia/Ho_Chi_Minh';
+    const now = new Date();
+    const range = resolveAnalyticsRange(days, timeZone, now);
+
+    const [tasks, schedules, subjects, goals, activeGroupIds] = await Promise.all([
+      Task.find({ ownerId: req.user._id }).select('status dueAt estimatedMinutes').lean(),
+      Schedule.find({
+        ownerId: req.user._id,
+        startsAt: { $lt: range.rangeEndUtc },
+        endsAt: { $gt: range.rangeStartUtc },
+      })
+        .select('subjectId startsAt endsAt')
+        .lean(),
+      Subject.find({ ownerId: req.user._id }).select('name code').lean(),
+      Goal.find({ ownerId: req.user._id }).sort({ createdAt: -1 }),
+      GroupMember.find({ userId: req.user._id, status: 'ACTIVE' }).distinct('groupId'),
+    ]);
+
+    const groupTasks = activeGroupIds.length
+      ? await GroupTask.find({ groupId: { $in: activeGroupIds } })
+          .select('assigneeId status dueAt')
+          .lean()
+      : [];
+
+    const summary = buildAnalyticsSummary({
+      range,
+      tasks,
+      schedules,
+      subjects,
+      goals,
+      groupCount: activeGroupIds.length,
+      groupTasks,
+      userId: req.user._id,
+      now,
+    });
+
+    res.json({ data: summary });
   })
 );
 export default router;

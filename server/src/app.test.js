@@ -108,5 +108,9 @@ describe('Express app middleware', () => {
     const res = await invokeApp({ method: 'GET', url: '/api/v1/subjects' });
     assert.equal(res.status, 401);
     assert.equal(res.json.error.code, 'UNAUTHENTICATED');
+
+    const analyticsRes = await invokeApp({ method: 'GET', url: '/api/v1/analytics' });
+    assert.equal(analyticsRes.status, 401);
+    assert.equal(analyticsRes.json.error.code, 'UNAUTHENTICATED');
   });
 });
