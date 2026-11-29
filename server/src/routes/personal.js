@@ -14,6 +14,7 @@ import {
   serialize,
   validDate,
 } from '../lib/http.js';
+import { goalItems } from '../lib/goalItems.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -284,6 +285,7 @@ router.post(
       title: requiredString(req.body.title, 'title'),
       description: optionalString(req.body.description, 'description'),
       dueAt: req.body.dueAt ? validDate(req.body.dueAt, 'dueAt') : null,
+      items: 'items' in req.body ? goalItems(req.body.items) : [],
     });
     res.status(201).json({ data: goalDto(doc) });
   })
@@ -299,7 +301,7 @@ router.patch(
   '/goals/:id',
   asyncRoute(async (req, res) => {
     const doc = await existsForUser(Goal, req.params.id, req.user._id, 'goalId');
-    const allowed = ['title', 'description', 'dueAt', 'progress'];
+    const allowed = ['title', 'description', 'dueAt', 'progress', 'items'];
     if (
       !Object.keys(req.body).length ||
       Object.keys(req.body).some((key) => !allowed.includes(key))
@@ -309,6 +311,11 @@ router.patch(
     if ('description' in req.body)
       doc.description = optionalString(req.body.description, 'description');
     if ('dueAt' in req.body) doc.dueAt = req.body.dueAt ? validDate(req.body.dueAt, 'dueAt') : null;
+    if ('items' in req.body) {
+      const hadItems = doc.items.length > 0;
+      doc.items = goalItems(req.body.items);
+      if (hadItems && doc.items.length === 0) doc.progress = 0; // xóa hết việc thì tiến độ về 0
+    }
     if ('progress' in req.body) {
       if (!Number.isInteger(req.body.progress) || req.body.progress < 0 || req.body.progress > 100)
         fail(400, 'VALIDATION_ERROR', 'Dữ liệu gửi lên không hợp lệ.', [
