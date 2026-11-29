@@ -88,18 +88,19 @@ Mỗi document là một buổi học có ngày cụ thể; lịch lặp tuần 
 
 ### 2.6. `goals`
 
-| Trường                   | Kiểu            | Bắt buộc | Ghi chú                     |
-| ------------------------ | --------------- | -------: | --------------------------- |
-| `ownerId`                | ObjectId → User |       Có | Chủ sở hữu                  |
-| `title`                  | String          |       Có | Tên mục tiêu                |
-| `description`            | String          |    Không | Mô tả                       |
-| `dueAt`                  | Date            |    Không | Hạn mục tiêu                |
-| `progress`               | Number          |       Có | Số nguyên 0–100, mặc định 0 |
-| `createdAt`, `updatedAt` | Date            |       Có | Timestamp                   |
+| Trường                   | Kiểu            | Bắt buộc | Ghi chú                                         |
+| ------------------------ | --------------- | -------: | ----------------------------------------------- |
+| `ownerId`                | ObjectId → User |       Có | Chủ sở hữu                                      |
+| `title`                  | String          |       Có | Tên mục tiêu                                    |
+| `description`            | String          |    Không | Mô tả                                           |
+| `dueAt`                  | Date            |    Không | Hạn mục tiêu                                    |
+| `items`                  | Array           |    Không | Việc cần làm nhúng `{ title, done }`, tối đa 50 |
+| `progress`               | Number          |       Có | Số nguyên 0–100, mặc định 0                     |
+| `createdAt`, `updatedAt` | Date            |       Có | Timestamp                                       |
 
 **Index:** `{ ownerId: 1, dueAt: 1 }`.
 
-**Quy tắc:** không lưu `status` vì nó trùng lặp với `progress`. API suy ra `COMPLETED` khi progress=100, ngược lại là `ACTIVE`. Khi lọc status, backend chuyển điều kiện thành lọc progress.
+**Quy tắc:** nếu có `items` thì `progress` được tính lại mỗi lần lưu = số việc đã xong / tổng số việc (làm tròn); xóa hết `items` thì `progress` về 0; chưa có `items` thì giữ `progress` nhập tay. Không lưu `status` vì nó trùng lặp với `progress`. API suy ra `COMPLETED` khi progress=100, ngược lại là `ACTIVE`. Khi lọc status, backend chuyển điều kiện thành lọc progress.
 
 ### 2.7. `studyGroups`
 
@@ -209,7 +210,7 @@ Membership đang hoạt động; API xác định role bằng cách so `userId` 
 2. Lời mời nhóm gửi đến tài khoản đã đăng ký; membership cũ được tái sử dụng khi mời lại.
 3. MEMBER được tạo nhiệm vụ nhóm; OWNER hoặc người tạo có thể sửa/xóa; người được giao đổi trạng thái.
 4. Xóa Subject bị chặn nếu còn Task/Schedule tham chiếu.
-5. Tiến độ Goal nhập thủ công 0–100%; status được API suy ra, không lưu trong DB.
+5. Tiến độ Goal tính từ danh sách việc cần làm (chưa có việc thì nhập tay 0–100%); status được API suy ra, không lưu trong DB.
 6. Task và GroupTask bắt buộc có hạn hoàn thành; Task có estimatedMinutes mặc định 60.
 7. OWNER được suy ra từ `studyGroups.ownerId`; chuyển OWNER cập nhật ownerId sau khi xác minh người nhận là thành viên ACTIVE.
 8. Planner xếp task cá nhân theo deadline gần nhất, mỗi task vào một khoảng liên tục; gợi ý chỉ lưu thành schedule khi người dùng xác nhận.

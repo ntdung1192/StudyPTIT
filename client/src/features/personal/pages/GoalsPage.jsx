@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
 import '../personal.css';
 
-const emptyForm = { title: '', description: '', dueAt: '', progress: '0' };
+// items = danh sách việc cần làm của mục tiêu, mỗi việc có dạng { title, done }
+const emptyForm = { title: '', description: '', dueAt: '', items: [] };
 
 export default function GoalsPage() {
   // 1. State
@@ -10,6 +11,7 @@ export default function GoalsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState(emptyForm);
+  const [newItem, setNewItem] = useState(''); // chữ đang gõ trong ô "Việc cần làm"
   const [editingId, setEditingId] = useState(null); // null = đang thêm mới
   const [isSaving, setIsSaving] = useState(false);
   const [reloadCount, setReloadCount] = useState(0); // tăng lên để tải lại danh sách
@@ -37,17 +39,38 @@ export default function GoalsPage() {
 
   function resetForm() {
     setForm(emptyForm);
+    setNewItem('');
     setEditingId(null);
   }
 
   function startEdit(goal) {
     setEditingId(goal.id);
+    setNewItem('');
     setForm({
       title: goal.title,
       description: goal.description || '',
       dueAt: goal.dueAt ? goal.dueAt.slice(0, 10) : '', // "2026-12-20T00:00:00.000Z" -> "2026-12-20"
-      progress: String(goal.progress),
+      items: goal.items,
     });
+  }
+
+  // Thêm / xóa việc trong form (cùng cách làm với TodoApp trong bài React Hooks)
+  function addItem() {
+    const title = newItem.trim();
+    if (!title) return;
+    setForm((prev) => ({ ...prev, items: [...prev.items, { title, done: false }] }));
+    setNewItem('');
+  }
+
+  function removeItem(index) {
+    setForm((prev) => ({ ...prev, items: prev.items.filter((item, i) => i !== index) }));
+  }
+
+  function handleNewItemKeyDown(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault(); // Enter chỉ thêm việc, không gửi cả form
+      addItem();
+    }
   }
 
   async function handleSubmit(event) {
@@ -55,12 +78,14 @@ export default function GoalsPage() {
     setError('');
     setIsSaving(true);
     try {
-      const body = { title: form.title, description: form.description, dueAt: form.dueAt };
+      // Việc đang gõ dở mà chưa bấm "Thêm việc" thì tự thêm vào luôn
+      const typed = newItem.trim();
+      const items = typed ? [...form.items, { title: typed, done: false }] : form.items;
+      const body = { title: form.title, description: form.description, dueAt: form.dueAt, items };
       if (editingId) {
-        body.progress = Number(form.progress); // server cần số nguyên 0-100, không nhận chuỗi
         await api.patch(`/goals/${editingId}`, body);
       } else {
-        await api.post('/goals', body); // tạo mới: tiến độ luôn bắt đầu từ 0
+        await api.post('/goals', body);
       }
       resetForm();
       setReloadCount((count) => count + 1);
@@ -68,6 +93,21 @@ export default function GoalsPage() {
       setError(err.message);
     }
     setIsSaving(false);
+  }
+
+  // Tick / bỏ tick một việc: server tự tính lại % tiến độ rồi trả về mục tiêu mới
+  async function toggleItem(goal, index) {
+    setError('');
+    const items = goal.items.map((item, i) => (i === index ? { ...item, done: !item.done } : item));
+    // Hiện dấu tick mới ngay để bấm liên tiếp nhiều việc không bị lệch
+    setGoals((prev) => prev.map((g) => (g.id === goal.id ? { ...g, items } : g)));
+    try {
+      const updated = await api.patch(`/goals/${goal.id}`, { items });
+      setGoals((prev) => prev.map((g) => (g.id === updated.id ? updated : g)));
+    } catch (err) {
+      setError(err.message);
+      setGoals((prev) => prev.map((g) => (g.id === goal.id ? goal : g))); // lỗi thì trả về như cũ
+    }
   }
 
   async function handleDelete(goal) {
@@ -91,7 +131,9 @@ export default function GoalsPage() {
         <div>
           <p className="eyebrow">STUDYFLOW PRO</p>
           <h1>Mục tiêu</h1>
-          <p className="page-description">Đặt mục tiêu học tập và cập nhật tiến độ.</p>
+          <p className="page-description">
+            Chia mục tiêu thành các việc cần làm. Xong việc nào thì tick, thanh tiến độ tự chạy.
+          </p>
         </div>
       </div>
 
@@ -120,21 +162,37 @@ export default function GoalsPage() {
               onChange={handleChange}
             />
           </div>
-          {editingId && (
-            <div className="crud-field">
-              <label htmlFor="goal-progress">Tiến độ (%)</label>
+          <div className="crud-field crud-field-wide">
+            <label htmlFor="goal-new-item">Việc cần làm</label>
+            <div className="crud-add-row">
               <input
-                id="goal-progress"
-                name="progress"
-                type="number"
-                min="0"
-                max="100"
-                value={form.progress}
-                onChange={handleChange}
-                required
+                id="goal-new-item"
+                value={newItem}
+                onChange={(event) => setNewItem(event.target.value)}
+                onKeyDown={handleNewItemKeyDown}
+                placeholder="Ví dụ: Làm bài tập A"
               />
+              <button type="button" className="crud-btn" onClick={addItem}>
+                Thêm việc
+              </button>
             </div>
-          )}
+            {form.items.length > 0 && (
+              <ul className="crud-checklist">
+                {form.items.map((item, index) => (
+                  <li key={index} className="crud-check-row">
+                    <span>{item.title}</span>
+                    <button
+                      type="button"
+                      className="crud-btn crud-btn-small crud-btn-danger"
+                      onClick={() => removeItem(index)}
+                    >
+                      Xóa
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <div className="crud-field crud-field-wide">
             <label htmlFor="goal-description">Mô tả (không bắt buộc)</label>
             <input
@@ -179,6 +237,23 @@ export default function GoalsPage() {
                   <progress value={goal.progress} max="100" />
                   <span>{goal.progress}%</span>
                 </div>
+                {goal.items.length === 0 && (
+                  <p className="crud-note">Chưa có việc cần làm. Bấm Sửa để thêm việc.</p>
+                )}
+                <ul className="crud-checklist">
+                  {goal.items.map((item, index) => (
+                    <li key={index}>
+                      <label className="crud-check">
+                        <input
+                          type="checkbox"
+                          checked={item.done}
+                          onChange={() => toggleItem(goal, index)}
+                        />
+                        <span>{item.title}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="crud-item-actions">
                 <button
