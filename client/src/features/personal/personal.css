@@ -258,3 +258,30 @@
   font-size: 0.86rem;
   cursor: pointer;
 }
+
+/* Công việc quá hạn */
+.crud-item-overdue {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.crud-badge-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* Công việc của môn học */
+.crud-sublist {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed #e8edf4;
+}
+
+.crud-sublist .crud-list {
+  gap: 6px;
+}
+
+.crud-sublist .crud-item {
+  padding: 8px 12px;
+}

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../../../services/api';
+import { isOverdue, TASK_STATUS_LABELS } from '../taskUtils';
 import '../personal.css';
 
 const emptyForm = { name: '', code: '', description: '' };
@@ -13,6 +15,8 @@ export default function SubjectsPage() {
   const [editingId, setEditingId] = useState(null); // null = đang thêm mới
   const [isSaving, setIsSaving] = useState(false);
   const [reloadCount, setReloadCount] = useState(0); // tăng lên để tải lại danh sách
+  const [openSubjectId, setOpenSubjectId] = useState(null); // môn đang xem công việc
+  const [subjectTasks, setSubjectTasks] = useState(null); // null = đang tải
 
   // 2. Tải danh sách khi mở trang và mỗi khi reloadCount đổi
   useEffect(() => {
@@ -76,6 +80,21 @@ export default function SubjectsPage() {
       setReloadCount((count) => count + 1);
     } catch (err) {
       setError(err.message); // ví dụ: môn học đang được công việc sử dụng
+    }
+  }
+
+  async function toggleTasks(subject) {
+    if (openSubjectId === subject.id) {
+      setOpenSubjectId(null);
+      return;
+    }
+    setOpenSubjectId(subject.id);
+    setSubjectTasks(null);
+    try {
+      setSubjectTasks(await api.get(`/tasks?subjectId=${subject.id}&limit=100`));
+    } catch (err) {
+      setError(err.message);
+      setSubjectTasks([]);
     }
   }
 
@@ -149,6 +168,14 @@ export default function SubjectsPage() {
                 <button
                   type="button"
                   className="crud-btn crud-btn-small"
+                  aria-expanded={openSubjectId === subject.id}
+                  onClick={() => toggleTasks(subject)}
+                >
+                  {openSubjectId === subject.id ? 'Ẩn công việc' : 'Xem công việc'}
+                </button>
+                <button
+                  type="button"
+                  className="crud-btn crud-btn-small"
                   onClick={() => startEdit(subject)}
                 >
                   Sửa
@@ -161,6 +188,42 @@ export default function SubjectsPage() {
                   Xóa
                 </button>
               </div>
+              {openSubjectId === subject.id && (
+                <div className="crud-sublist">
+                  {subjectTasks === null && <p className="crud-note">Đang tải...</p>}
+                  {subjectTasks?.length === 0 && (
+                    <p className="crud-note">
+                      Môn này chưa có công việc nào. <Link to="/tasks">Thêm công việc</Link>
+                    </p>
+                  )}
+                  {subjectTasks?.length > 0 && (
+                    <ul className="crud-list">
+                      {subjectTasks.map((task) => {
+                        const overdue = isOverdue(task);
+                        return (
+                          <li
+                            key={task.id}
+                            className={`crud-item${overdue ? ' crud-item-overdue' : ''}`}
+                          >
+                            <div className="crud-item-main">
+                              <p className="crud-item-title">
+                                {task.title}
+                                {overdue && (
+                                  <span className="crud-badge crud-badge-danger">Quá hạn</span>
+                                )}
+                              </p>
+                              <p className="crud-item-meta">
+                                <span>Hạn: {new Date(task.dueAt).toLocaleDateString('vi-VN')}</span>
+                                <span>{TASK_STATUS_LABELS[task.status]}</span>
+                              </p>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>

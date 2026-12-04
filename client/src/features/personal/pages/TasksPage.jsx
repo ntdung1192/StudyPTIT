@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
+import { endOfDayIso, isOverdue, TASK_STATUS_LABELS, toDateKey } from '../taskUtils';
 import '../personal.css';
 
-const emptyForm = { title: '', description: '', subjectId: '', dueAt: '' };
+const emptyForm = { title: '', description: '', subjectId: '', dueAt: '', estimatedMinutes: 60 };
 
 export default function TasksPage() {
   // 1. State
@@ -36,7 +37,7 @@ export default function TasksPage() {
     async function loadTasks() {
       let url = '/tasks?limit=100';
       if (filterStatus) url += `&status=${filterStatus}`;
-      if (filterDue) url += `&dueBefore=${filterDue}`;
+      if (filterDue) url += `&dueBefore=${encodeURIComponent(endOfDayIso(filterDue))}`;
       try {
         const data = await api.get(url);
         setTasks(data);
@@ -66,7 +67,8 @@ export default function TasksPage() {
       title: task.title,
       description: task.description || '',
       subjectId: task.subjectId || '',
-      dueAt: task.dueAt.slice(0, 10), // "2026-11-20T00:00:00.000Z" -> "2026-11-20"
+      dueAt: toDateKey(task.dueAt),
+      estimatedMinutes: task.estimatedMinutes ?? 60,
     });
   }
 
@@ -74,11 +76,17 @@ export default function TasksPage() {
     event.preventDefault();
     setError('');
     setIsSaving(true);
+    // Hạn tính đến hết ngày đã chọn, để công việc hạn hôm nay chưa bị coi là quá hạn
+    const body = {
+      ...form,
+      dueAt: endOfDayIso(form.dueAt),
+      estimatedMinutes: Number(form.estimatedMinutes),
+    };
     try {
       if (editingId) {
-        await api.patch(`/tasks/${editingId}`, form);
+        await api.patch(`/tasks/${editingId}`, body);
       } else {
-        await api.post('/tasks', form);
+        await api.post('/tasks', body);
       }
       resetForm();
       setReloadCount((count) => count + 1);
@@ -170,6 +178,20 @@ export default function TasksPage() {
               required
             />
           </div>
+          <div className="crud-field">
+            <label htmlFor="task-minutes">Thời lượng ước tính (phút)</label>
+            <input
+              id="task-minutes"
+              name="estimatedMinutes"
+              type="number"
+              min="15"
+              max="480"
+              step="1"
+              value={form.estimatedMinutes}
+              onChange={handleChange}
+              required
+            />
+          </div>
           <div className="crud-field crud-field-wide">
             <label htmlFor="task-description">Mô tả (không bắt buộc)</label>
             <input
@@ -203,9 +225,11 @@ export default function TasksPage() {
               onChange={(event) => setFilterStatus(event.target.value)}
             >
               <option value="">Tất cả</option>
-              <option value="TODO">Chưa bắt đầu</option>
-              <option value="IN_PROGRESS">Đang thực hiện</option>
-              <option value="DONE">Hoàn thành</option>
+              {Object.entries(TASK_STATUS_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </div>
           <div className="crud-field">
@@ -222,43 +246,52 @@ export default function TasksPage() {
         {isLoading && <p className="crud-note">Đang tải...</p>}
         {!isLoading && tasks.length === 0 && <p className="crud-note">Không có công việc nào.</p>}
         <ul className="crud-list">
-          {tasks.map((task) => (
-            <li key={task.id} className="crud-item">
-              <div className="crud-item-main">
-                <p className="crud-item-title">{task.title}</p>
-                {task.description && <p className="crud-item-text">{task.description}</p>}
-                <p className="crud-item-meta">
-                  {task.subjectId && <span>Môn: {getSubjectName(task.subjectId)}</span>}
-                  <span>Hạn: {new Date(task.dueAt).toLocaleDateString('vi-VN')}</span>
-                </p>
-              </div>
-              <div className="crud-item-actions">
-                <select
-                  className="crud-status"
-                  value={task.status}
-                  onChange={(event) => changeStatus(task, event.target.value)}
-                >
-                  <option value="TODO">Chưa bắt đầu</option>
-                  <option value="IN_PROGRESS">Đang thực hiện</option>
-                  <option value="DONE">Hoàn thành</option>
-                </select>
-                <button
-                  type="button"
-                  className="crud-btn crud-btn-small"
-                  onClick={() => startEdit(task)}
-                >
-                  Sửa
-                </button>
-                <button
-                  type="button"
-                  className="crud-btn crud-btn-small crud-btn-danger"
-                  onClick={() => handleDelete(task)}
-                >
-                  Xóa
-                </button>
-              </div>
-            </li>
-          ))}
+          {tasks.map((task) => {
+            const overdue = isOverdue(task);
+            return (
+              <li key={task.id} className={`crud-item${overdue ? ' crud-item-overdue' : ''}`}>
+                <div className="crud-item-main">
+                  <p className="crud-item-title">
+                    {task.title}
+                    {overdue && <span className="crud-badge crud-badge-danger">Quá hạn</span>}
+                  </p>
+                  {task.description && <p className="crud-item-text">{task.description}</p>}
+                  <p className="crud-item-meta">
+                    {task.subjectId && <span>Môn: {getSubjectName(task.subjectId)}</span>}
+                    <span>Hạn: {new Date(task.dueAt).toLocaleDateString('vi-VN')}</span>
+                    <span>Ước tính: {task.estimatedMinutes} phút</span>
+                  </p>
+                </div>
+                <div className="crud-item-actions">
+                  <select
+                    className="crud-status"
+                    value={task.status}
+                    onChange={(event) => changeStatus(task, event.target.value)}
+                  >
+                    {Object.entries(TASK_STATUS_LABELS).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="crud-btn crud-btn-small"
+                    onClick={() => startEdit(task)}
+                  >
+                    Sửa
+                  </button>
+                  <button
+                    type="button"
+                    className="crud-btn crud-btn-small crud-btn-danger"
+                    onClick={() => handleDelete(task)}
+                  >
+                    Xóa
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </main>

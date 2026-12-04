@@ -102,10 +102,15 @@ export default function AppLayout() {
           </div>
           <div className="profile-mini">
             <span className="avatar">{initials}</span>
-            <div className="profile-copy">
+            <NavLink
+              className="profile-copy"
+              to="/profile"
+              title="Hồ sơ cá nhân"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               <strong>{user?.name || 'Học viên'}</strong>
               <span>{user?.email || 'Tài khoản cá nhân'}</span>
-            </div>
+            </NavLink>
             <button
               type="button"
               className="logout-button"
@@ -132,7 +137,9 @@ export default function AppLayout() {
           <div className="breadcrumb">
             <span>StudyFlow</span>
             <span className="breadcrumb-separator">/</span>
-            <strong>{currentNav?.label || 'Khu vực học tập'}</strong>
+            <strong>
+              {currentNav?.label || (pathname === '/profile' ? 'Hồ sơ cá nhân' : 'Khu vực học tập')}
+            </strong>
           </div>
           <div className="topbar-actions">
             <span className="today-label">{user?.name || 'Không gian của bạn'}</span>
