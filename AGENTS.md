@@ -1,8 +1,8 @@
-﻿# StudyFlow Pro - AI Instructions
+﻿# StudyFlow - AI Instructions
 
 ## Project
 
-StudyFlow Pro is a full-stack study management and team collaboration application.
+StudyFlow is a full-stack study management and team collaboration application.
 
 ## Technology
 

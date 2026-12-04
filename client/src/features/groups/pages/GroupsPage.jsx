@@ -54,7 +54,7 @@ export default function GroupsPage() {
     <main className="workspace-page gp-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW PRO</p>
+          <p className="eyebrow">STUDYFLOW</p>
           <h1>Nhóm học tập</h1>
           <p className="page-description">Phối hợp, giao việc và theo dõi tiến độ cùng bạn học.</p>
         </div>
