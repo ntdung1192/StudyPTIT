@@ -256,9 +256,6 @@ textarea {
   font-weight: 700;
   letter-spacing: -0.04em;
 }
-.brand-name b {
-  color: var(--blue);
-}
 .nav-caption {
   margin: 38px 8px 12px;
   color: #9aa6b7;

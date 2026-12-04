@@ -710,3 +710,7 @@
     font-size: 0.72rem;
   }
 }
+
+.sc-planner-btn {
+  gap: 6px;
+}

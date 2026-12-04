@@ -24,6 +24,7 @@ import {
 import { useAsyncData } from '../useAsyncData';
 import { useTodayKey } from '../useTodayKey';
 import '../schedule.css';
+import Icon from '../../../components/Icon';
 
 const EMPTY_LIST = [];
 
@@ -123,7 +124,7 @@ export default function SchedulePage() {
     <main className="workspace-page gp-page sc-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW PRO</p>
+          <p className="eyebrow">STUDYFLOW</p>
           <h1>Lịch học</h1>
           <p className="page-description">
             Quản lý buổi học theo tuần, khung giờ rảnh và để Smart Planner gợi ý lịch học.
@@ -132,13 +133,13 @@ export default function SchedulePage() {
         <div className="gp-header-actions">
           <button
             type="button"
-            className="gp-btn"
+            className="gp-btn sc-planner-btn"
             onClick={() => {
               setNotice('');
               setPlannerOpen(true);
             }}
           >
-            ✦ Smart Planner
+            <Icon name="sparkles" /> Smart Planner
           </button>
           <button className="primary-action" type="button" onClick={openCreateNow}>
             ＋ <span>Thêm buổi học</span>

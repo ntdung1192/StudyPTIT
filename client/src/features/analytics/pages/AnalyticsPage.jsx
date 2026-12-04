@@ -17,6 +17,7 @@ import {
   percentage,
 } from '../analyticsUtils';
 import '../analytics.css';
+import Icon from '../../../components/Icon';
 
 function KpiSkeleton() {
   return (
@@ -46,7 +47,7 @@ export default function AnalyticsPage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW PRO</p>
+          <p className="eyebrow">STUDYFLOW</p>
           <h1>Thống kê học tập</h1>
           <p className="page-description">
             Theo dõi thời gian học, tỉ lệ hoàn thành công việc, tiến độ mục tiêu và hoạt động nhóm.
@@ -83,7 +84,7 @@ export default function AnalyticsPage() {
           <div className="overview-grid">
             <Link className="overview-card sd-card-link" to="/schedule">
               <span className="overview-icon blue" aria-hidden="true">
-                ▣
+                <Icon name="clock" />
               </span>
               <div>
                 <p>Thời gian học ({days} ngày)</p>
@@ -97,7 +98,7 @@ export default function AnalyticsPage() {
 
             <Link className="overview-card sd-card-link" to="/tasks">
               <span className="overview-icon orange" aria-hidden="true">
-                ✓
+                <Icon name="tasks" />
               </span>
               <div>
                 <p>Hoàn thành công việc</p>
@@ -111,7 +112,7 @@ export default function AnalyticsPage() {
 
             <Link className="overview-card sd-card-link" to="/goals">
               <span className="overview-icon green" aria-hidden="true">
-                ◎
+                <Icon name="target" />
               </span>
               <div>
                 <p>Tiến độ mục tiêu TB</p>
@@ -124,7 +125,7 @@ export default function AnalyticsPage() {
 
             <Link className="overview-card sd-card-link" to="/groups">
               <span className="overview-icon violet" aria-hidden="true">
-                ♧
+                <Icon name="users" />
               </span>
               <div>
                 <p>Nhiệm vụ nhóm của tôi</p>
@@ -159,7 +160,7 @@ export default function AnalyticsPage() {
               empty={
                 <>
                   <span className="sd-empty-icon" aria-hidden="true">
-                    ▣
+                    <Icon name="calendar" />
                   </span>
                   <p>Chưa có buổi học nào trong {days} ngày gần đây.</p>
                   <div className="sd-empty-actions">
@@ -244,7 +245,7 @@ export default function AnalyticsPage() {
               empty={
                 <>
                   <span className="sd-empty-icon" aria-hidden="true">
-                    ✓
+                    <Icon name="tasks" />
                   </span>
                   <p>Bạn chưa tạo công việc nào.</p>
                   <div className="sd-empty-actions">
@@ -340,7 +341,7 @@ export default function AnalyticsPage() {
               empty={
                 <>
                   <span className="sd-empty-icon" aria-hidden="true">
-                    ▤
+                    <Icon name="book" />
                   </span>
                   <p>Chưa có buổi học nào để phân bổ theo môn.</p>
                   <div className="sd-empty-actions">
@@ -397,7 +398,7 @@ export default function AnalyticsPage() {
               empty={
                 <>
                   <span className="sd-empty-icon" aria-hidden="true">
-                    ◎
+                    <Icon name="target" />
                   </span>
                   <p>Bạn chưa có mục tiêu hoặc nhóm học tập nào.</p>
                   <div className="sd-empty-actions">

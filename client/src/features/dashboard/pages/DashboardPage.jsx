@@ -18,6 +18,7 @@ import DataPanel, { ErrorBlock } from '../components/DataPanel';
 import { dashboardApi } from '../dashboardApi';
 import { activeGoals, cappedCount, goalProgress, taskStatusLabel } from '../dashboardUtils';
 import '../dashboard.css';
+import Icon from '../../../components/Icon';
 
 function StatCard({ to, icon, tone, label, value, note }) {
   return (
@@ -107,7 +108,7 @@ export default function DashboardPage() {
         <div className="overview-grid">
           <StatCard
             to="/subjects"
-            icon="▤"
+            icon={<Icon name="book" />}
             tone="blue"
             label="Môn học"
             value={data.subjectCount}
@@ -115,7 +116,7 @@ export default function DashboardPage() {
           />
           <StatCard
             to="/tasks"
-            icon="✓"
+            icon={<Icon name="tasks" />}
             tone="orange"
             label="Công việc cần làm"
             value={data.openTaskCount}
@@ -123,7 +124,7 @@ export default function DashboardPage() {
           />
           <StatCard
             to="/schedule"
-            icon="▣"
+            icon={<Icon name="calendar" />}
             tone="violet"
             label="Lịch học sắp tới"
             value={cappedCount(data.upcomingSchedules)}
@@ -131,7 +132,7 @@ export default function DashboardPage() {
           />
           <StatCard
             to="/goals"
-            icon="◎"
+            icon={<Icon name="target" />}
             tone="green"
             label="Mục tiêu đang tiến hành"
             value={cappedCount(activeGoals(data.goals))}
@@ -148,7 +149,10 @@ export default function DashboardPage() {
           state={today}
           isEmpty={(items) => items.length === 0}
           empty={
-            <EmptyMessage icon="▣" message="Hôm nay bạn chưa có buổi học nào.">
+            <EmptyMessage
+              icon={<Icon name="calendar" />}
+              message="Hôm nay bạn chưa có buổi học nào."
+            >
               <Link className="sd-btn sd-btn-primary" to="/schedule">
                 Thêm buổi học
               </Link>
@@ -192,7 +196,10 @@ export default function DashboardPage() {
           state={summary}
           isEmpty={(value) => value.upcomingTasks.length === 0}
           empty={
-            <EmptyMessage icon="✓" message="Bạn chưa có công việc nào sắp đến hạn.">
+            <EmptyMessage
+              icon={<Icon name="tasks" />}
+              message="Bạn chưa có công việc nào sắp đến hạn."
+            >
               <Link className="sd-btn sd-btn-primary" to="/tasks">
                 Quản lý công việc
               </Link>
@@ -232,7 +239,10 @@ export default function DashboardPage() {
           state={summary}
           isEmpty={(value) => value.upcomingSchedules.length === 0}
           empty={
-            <EmptyMessage icon="▣" message="Chưa có buổi học nào trong 7 ngày tới.">
+            <EmptyMessage
+              icon={<Icon name="calendar" />}
+              message="Chưa có buổi học nào trong 7 ngày tới."
+            >
               <Link className="sd-btn sd-btn-primary" to="/schedule">
                 Tạo lịch học
               </Link>
@@ -270,7 +280,10 @@ export default function DashboardPage() {
           state={summary}
           isEmpty={(value) => value.goals.length === 0 && value.groupTaskCount === 0}
           empty={
-            <EmptyMessage icon="◎" message="Bạn chưa đặt mục tiêu và chưa có nhiệm vụ nhóm nào.">
+            <EmptyMessage
+              icon={<Icon name="target" />}
+              message="Bạn chưa đặt mục tiêu và chưa có nhiệm vụ nhóm nào."
+            >
               <Link className="sd-btn sd-btn-primary" to="/goals">
                 Đặt mục tiêu
               </Link>
