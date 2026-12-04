@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import {
-  buildAnalyticsSummary,
-  parseAnalyticsDays,
-  resolveAnalyticsRange,
-} from './analytics.js';
+import { buildAnalyticsSummary, parseAnalyticsDays, resolveAnalyticsRange } from './analytics.js';
 
 describe('analytics service', () => {
   it('validates allowed days parameter strictly', () => {

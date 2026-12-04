@@ -131,7 +131,10 @@ function Time24Input({ value, onChange, asEnd = false, label }) {
   }
 
   function handleHourKeyDown(event) {
-    if (event.key === ':' || (event.key === 'ArrowRight' && event.currentTarget.selectionStart === rawHour.length)) {
+    if (
+      event.key === ':' ||
+      (event.key === 'ArrowRight' && event.currentTarget.selectionStart === rawHour.length)
+    ) {
       event.preventDefault();
       minuteInputRef.current?.focus();
       minuteInputRef.current?.select();
@@ -310,11 +313,7 @@ export default function AvailabilityFormModal({
     };
     setForm(normalizedForm);
 
-    const { errors, values } = validateAvailabilityForm(
-      normalizedForm,
-      existing,
-      slot?.id ?? null
-    );
+    const { errors, values } = validateAvailabilityForm(normalizedForm, existing, slot?.id ?? null);
     if (Object.keys(errors).length) {
       setFieldErrors(errors);
       return;
@@ -378,8 +377,8 @@ export default function AvailabilityFormModal({
           </div>
         </div>
         <p className="gp-hint">
-          Nhập trực tiếp theo định dạng 24 giờ (ví dụ 08:30, 13:00, 22:30, 24:00) hoặc bấm biểu tượng
-          đồng hồ để chọn nhanh.
+          Nhập trực tiếp theo định dạng 24 giờ (ví dụ 08:30, 13:00, 22:30, 24:00) hoặc bấm biểu
+          tượng đồng hồ để chọn nhanh.
         </p>
         {error ? (
           <p className="gp-error" role="alert">

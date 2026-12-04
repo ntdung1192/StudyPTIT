@@ -265,11 +265,7 @@ export default function NotificationBell() {
                     <ul className="nt-list">
                       {feed.overdueTasks.slice(0, MAX_ITEMS_PER_SECTION).map((task) => (
                         <li key={task.id} className="nt-item">
-                          <Link
-                            className="nt-item-link"
-                            to="/tasks"
-                            onClick={() => setOpen(false)}
-                          >
+                          <Link className="nt-item-link" to="/tasks" onClick={() => setOpen(false)}>
                             <strong>{task.title}</strong>
                             <span className="nt-danger-label">
                               {formatDueBadge(task.dueAt, referenceNow, timeZone)} · Hạn{' '}
@@ -293,11 +289,7 @@ export default function NotificationBell() {
                     <ul className="nt-list">
                       {feed.upcomingTasks.slice(0, MAX_ITEMS_PER_SECTION).map((task) => (
                         <li key={task.id} className="nt-item">
-                          <Link
-                            className="nt-item-link"
-                            to="/tasks"
-                            onClick={() => setOpen(false)}
-                          >
+                          <Link className="nt-item-link" to="/tasks" onClick={() => setOpen(false)}>
                             <strong>{task.title}</strong>
                             <span>{formatDueBadge(task.dueAt, referenceNow, timeZone)}</span>
                           </Link>
