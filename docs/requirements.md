@@ -102,17 +102,18 @@ StudyFlow Pro giúp sinh viên quản lý việc học cá nhân và phối hợ
 **Người dùng có thể:**
 
 - Tạo, xem, sửa và xóa mục tiêu cá nhân.
-- Cập nhật tiến độ và đánh dấu hoàn thành.
+- Chia mục tiêu thành các việc cần làm và đánh dấu xong từng việc để tiến độ tự tăng.
 
-**Thông tin tối thiểu đề xuất:** tên mục tiêu, ngày hết hạn (tùy chọn), tiến độ phần trăm.
+**Thông tin tối thiểu đề xuất:** tên mục tiêu, ngày hết hạn (tùy chọn), danh sách việc cần làm (tùy chọn), tiến độ phần trăm do hệ thống tính.
 
 **Quy tắc:**
 
 - Tên mục tiêu là bắt buộc.
-- Tiến độ nằm trong khoảng 0–100%; khi đạt 100% có thể đánh dấu hoàn thành.
+- Tiến độ nằm trong khoảng 0–100%; khi đạt 100% mục tiêu hoàn thành.
+- Nếu mục tiêu có danh sách việc cần làm, tiến độ = số việc đã xong / tổng số việc (làm tròn); chưa có việc nào thì vẫn nhập tay được.
 - Chỉ chủ sở hữu được quản lý mục tiêu.
 
-**Tiêu chí chấp nhận:** Người dùng tạo mục tiêu, cập nhật phần trăm tiến độ và xem được tiến độ mới nhất.
+**Tiêu chí chấp nhận:** Người dùng tạo mục tiêu với các việc cần làm, tick xong từng việc và thấy thanh tiến độ tăng tương ứng (4 việc, xong 1 việc = 25%).
 
 ### 3.6. Nhóm học tập và thành viên
 
@@ -215,7 +216,7 @@ Các quy ước dưới đây được dùng thống nhất khi triển khai dat
 | Mời thành viên             | Mời theo email tài khoản đã đăng ký; chấp nhận/từ chối trong ứng dụng; membership cũ được tái sử dụng khi mời lại | Khớp unique index theo nhóm/người dùng          |
 | Quyền nhiệm vụ nhóm        | Thành viên có thể tạo; OWNER/người tạo sửa hoặc xóa; người được giao đổi trạng thái                               | Phân quyền MVP dễ hiểu                          |
 | Xóa môn học đang được dùng | Chặn xóa và yêu cầu gỡ liên kết công việc/lịch trước                                                              | Tránh xóa dữ liệu liên quan ngoài ý muốn        |
-| Tiến độ mục tiêu           | Chủ sở hữu nhập thủ công 0–100%; `COMPLETED` khi progress=100, trạng thái được suy ra không lưu trùng             | Tránh status lệch với progress                  |
+| Tiến độ mục tiêu           | Tính từ việc đã xong/tổng việc (chưa có việc: nhập tay 0–100%); `COMPLETED` khi progress=100, status suy ra       | Tránh status lệch với progress                  |
 | Smart Planner              | Phiên liên tục, không tự chia nhỏ; deadline gần nhất trước; gợi ý chưa lưu cho đến khi người dùng xác nhận        | Thuật toán đơn giản, kết quả giải thích được    |
 | Mật khẩu                   | Tối thiểu 8 ký tự                                                                                                 | Quy tắc đơn giản cho MVP                        |
 | Không có quyền truy cập    | Trả `404` cho tài nguyên riêng tư/nhóm không thuộc quyền người dùng                                               | Hạn chế tiết lộ tài nguyên có tồn tại hay không |
