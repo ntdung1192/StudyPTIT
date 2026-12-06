@@ -1,0 +1,716 @@
+/* CSS riêng của trang Lịch học (/schedule). Mọi class đều có tiền tố "sc-"; các lớp "gp-" dùng chung từ groups.css. */
+
+.sc-page {
+  --sc-free-bg: rgb(54 164 119 / 11%);
+}
+
+.sc-page > *,
+.sc-week-panel {
+  min-width: 0;
+}
+
+.sc-muted {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sc-ok {
+  color: #1f8a4c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sc-field-error,
+.sc-inline-error {
+  color: var(--danger-text);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sc-inline-error {
+  display: block;
+  margin-top: 8px;
+}
+
+.sc-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.sc-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sc-state p {
+  flex: 1 1 260px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sc-state-error {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.sc-state-warn {
+  border: 1px solid #f5dfb5;
+  background: #fffaf0;
+  color: #8a5a12;
+}
+
+/* Thanh điều hướng tuần */
+.sc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.sc-toolbar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.sc-toolbar-range {
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.sc-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.sc-legend-free {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgb(54 164 119 / 35%);
+  border-radius: 4px;
+  background: var(--sc-free-bg);
+}
+
+.sc-dim {
+  opacity: 0.6;
+  transition: opacity 150ms ease;
+}
+
+.sc-week-empty {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+/* Lưới tuần */
+.sc-week-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.sc-week {
+  min-width: 780px;
+}
+
+.sc-week-head,
+.sc-week-body {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(0, 1fr));
+}
+
+.sc-week-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+
+.sc-day-head {
+  display: grid;
+  gap: 2px;
+  padding: 10px 6px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.sc-day-head strong {
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+
+.sc-day-head.is-today {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sc-day-head.is-today strong {
+  color: var(--blue);
+}
+
+.sc-gutter {
+  position: relative;
+}
+
+.sc-gutter span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+  font-size: 0.68rem;
+}
+
+.sc-gutter span:first-child {
+  transform: translateY(2px);
+}
+
+.sc-day-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--sc-hour) - 1px),
+    var(--hover) calc(var(--sc-hour) - 1px),
+    var(--hover) var(--sc-hour)
+  );
+  cursor: copy;
+}
+
+.sc-day-col.is-today {
+  background-color: var(--paper-soft);
+}
+
+.sc-free {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-right: 3px solid rgb(54 164 119 / 35%);
+  background: var(--sc-free-bg);
+  pointer-events: none;
+}
+
+.sc-event {
+  position: absolute;
+  right: 3px;
+  left: 3px;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 3px 7px;
+  overflow: hidden;
+  border: 0;
+  border-left: 4px solid var(--sc-color);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--sc-color) 16%, var(--surface));
+  color: var(--navy);
+  font-size: 0.74rem;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(80 60 20 / 12%);
+}
+
+.sc-event:hover,
+.sc-event:focus-visible {
+  z-index: 2;
+  background: color-mix(in srgb, var(--sc-color) 26%, var(--surface));
+  outline: 2px solid var(--sc-color);
+  outline-offset: 0;
+}
+
+.sc-event strong {
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-event span,
+.sc-event em {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Khung giờ rảnh */
+.sc-avail-days .sc-avail-day {
+  align-items: flex-start;
+}
+
+.sc-avail-day-name {
+  display: flex;
+  flex: 0 0 150px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sc-avail-day-name strong {
+  color: var(--navy);
+}
+
+.sc-avail-windows {
+  display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid rgb(54 164 119 / 30%);
+  border-radius: 999px;
+  background: var(--sc-free-bg, rgb(54 164 119 / 11%));
+  color: #1f6f53;
+  font-size: 0.84rem;
+}
+
+.sc-chip button {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-chip button:hover {
+  color: var(--blue);
+}
+
+.sc-chip button.is-danger:hover {
+  color: var(--danger-text);
+}
+
+/* Form thêm/sửa buổi học */
+.gp-modal:has(.sc-schedule-form) {
+  width: min(100%, 640px);
+  overflow-x: hidden;
+}
+
+.gp-modal:has(.sc-avail-form) {
+  width: min(100%, 520px);
+  overflow: visible;
+}
+
+.sc-schedule-form .gp-field-row,
+.sc-avail-form .gp-field-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sc-schedule-form .gp-field,
+.sc-schedule-form .gp-field input,
+.sc-schedule-form .gp-field select,
+.sc-avail-form .gp-field,
+.sc-avail-form .gp-field input,
+.sc-avail-form .gp-field select {
+  min-width: 0;
+}
+
+.sc-time24-wrap {
+  position: relative;
+}
+
+.sc-time24-input {
+  position: relative;
+  display: flex;
+  min-height: 41px;
+  align-items: center;
+  gap: 2px;
+  padding: 0 38px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: text;
+}
+
+.sc-time24-input:focus-within {
+  border-color: var(--blue);
+}
+
+.sc-time24-input input.sc-time24-seg {
+  width: 2.2em;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.sc-time24-input input.sc-time24-seg:focus {
+  border-color: transparent;
+  background: var(--blue-soft);
+  outline: none;
+}
+
+.sc-time24-input input.sc-time24-seg:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.sc-time24-colon {
+  color: var(--muted);
+  font-weight: 700;
+  user-select: none;
+}
+
+.sc-time24-trigger {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sc-time24-trigger:hover,
+.sc-time24-trigger.is-open {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sc-time24-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  width: 164px;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 14px 32px rgb(47 45 41 / 16%);
+}
+
+.sc-time24-col {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.sc-time24-col + .sc-time24-col {
+  border-left: 1px solid var(--hover);
+}
+
+.sc-time24-col-head {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--hover);
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sc-time24-list {
+  display: grid;
+  max-height: 168px;
+  gap: 2px;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sc-time24-list button {
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sc-time24-list button:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sc-time24-list button.is-selected {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Chi tiết buổi học */
+.sc-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.sc-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-detail-title i {
+  width: 6px;
+  align-self: stretch;
+  border-radius: 4px;
+}
+
+.sc-detail-title strong {
+  color: var(--navy);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.sc-detail-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.sc-detail-list div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+}
+
+.sc-detail-list dt {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.sc-detail-list dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.sc-detail-notes {
+  white-space: pre-wrap;
+}
+
+/* Smart Planner (drawer) */
+.sc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(47 45 41 / 45%);
+}
+
+.sc-drawer {
+  display: flex;
+  width: min(100%, 560px);
+  height: 100%;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sc-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 22px 8px;
+}
+
+.sc-drawer-head h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.sc-drawer-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.sc-steps {
+  display: flex;
+  gap: 8px;
+  margin: 8px 22px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-steps li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sc-steps li span {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--line-strong);
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.sc-steps li.is-current {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sc-steps li.is-current span,
+.sc-steps li.is-done span {
+  background: var(--blue);
+}
+
+.sc-steps li.is-done {
+  color: var(--navy);
+}
+
+.sc-drawer-body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+  padding: 18px 22px 22px;
+}
+
+.sc-drawer-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 4px -22px -22px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.sc-sug-day {
+  display: grid;
+  gap: 8px;
+}
+
+.sc-sug-day h3 {
+  margin: 6px 0 0;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.sc-sug {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--sc-color, var(--blue));
+  border-radius: 12px;
+}
+
+.sc-sug label,
+.sc-sug-unscheduled {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.sc-sug label {
+  cursor: pointer;
+}
+
+.sc-sug input[type='checkbox'] {
+  margin-top: 4px;
+}
+
+.sc-sug-main {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.sc-sug-main strong {
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.sc-sug-main > span {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.sc-sug.is-saved {
+  background: #f3fbf6;
+}
+
+.sc-sug-unscheduled {
+  border-left-color: #e0a33a;
+  background: #fffaf0;
+}
+
+@media (max-width: 560px) {
+  .sc-schedule-form .gp-field-row,
+  .sc-avail-form .gp-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-legend {
+    margin-left: 0;
+  }
+
+  .sc-avail-day-name {
+    flex-basis: 100%;
+  }
+
+  .sc-detail-list div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .sc-steps li {
+    padding-inline: 6px;
+    font-size: 0.72rem;
+  }
+}
+
+.sc-planner-btn {
+  gap: 6px;
+}

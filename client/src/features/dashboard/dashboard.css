@@ -1,0 +1,337 @@
+/* CSS bổ sung cho Dashboard (/dashboard). Mọi class có tiền tố "sd-"; các lớp overview-/content-panel dùng chung từ index.css. */
+
+.sd-card-link {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.sd-card-link:hover,
+.sd-card-link:focus-visible {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.sd-second-row {
+  margin-top: 18px;
+}
+
+/* Skeleton */
+@keyframes sd-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.sd-skeleton {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--hover) 25%, var(--paper-soft) 37%, var(--hover) 63%);
+  background-size: 200% 100%;
+  animation: sd-shimmer 1.4s ease infinite;
+}
+
+.sd-skeleton-short {
+  width: 55%;
+}
+
+.sd-skeleton-number {
+  width: 38%;
+  height: 22px;
+  margin-top: 6px;
+}
+
+.sd-skeleton-chip {
+  width: 44px;
+  height: 40px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+}
+
+.overview-icon.sd-skeleton {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.sd-skeleton-lines {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.sd-skeleton-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.sd-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-skeleton {
+    animation: none;
+  }
+}
+
+/* Lỗi */
+.sd-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 0.86rem;
+}
+
+.sd-error p {
+  flex: 1 1 220px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sd-block-error .sd-error {
+  margin-top: 0;
+}
+
+/* Nút */
+.sd-btn {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sd-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.sd-btn-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.sd-btn-primary:hover {
+  background: var(--blue-strong);
+  color: #fff;
+}
+
+.sd-error .sd-btn {
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+/* Rỗng */
+.sd-empty {
+  display: grid;
+  min-height: 175px;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.sd-empty p {
+  max-width: 300px;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.sd-empty-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--paper-soft);
+  color: var(--ink-faint);
+}
+
+.sd-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sd-inline-empty {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sd-inline-empty a,
+.sd-more {
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sd-inline-empty a:hover,
+.sd-more:hover {
+  text-decoration: underline;
+}
+
+.sd-more {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+/* Danh sách */
+.sd-list {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sd-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sd-list li:last-child {
+  border-bottom: 0;
+}
+
+.sd-time {
+  display: grid;
+  width: 52px;
+  flex: 0 0 52px;
+  gap: 2px;
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.sd-time small,
+.sd-item-main small {
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.sd-item-main {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.sd-item-main strong {
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sd-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.sd-pill-in_progress {
+  background: #fff4e0;
+  color: #b7791f;
+}
+
+.sd-pill-done {
+  background: #e6f7ee;
+  color: #1f8a4c;
+}
+
+/* Mục tiêu */
+.sd-progress {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+}
+
+.sd-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #36a477;
+}
+
+.sd-percent {
+  flex: 0 0 40px;
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.sd-group-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.sd-group-line a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.sd-group-line a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .sd-second-row {
+    margin-top: 12px;
+  }
+}

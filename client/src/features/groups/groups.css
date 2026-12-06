@@ -96,7 +96,7 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 600;
@@ -105,7 +105,7 @@
 }
 
 .gp-badge-owner {
-  background: #e8f0ff;
+  background: var(--blue-soft);
   color: var(--blue);
 }
 
@@ -174,7 +174,7 @@
 }
 
 .gp-avatar-muted {
-  background: #b8c2d3;
+  background: var(--line-strong);
 }
 
 .gp-btn {
@@ -214,7 +214,7 @@
 }
 
 .gp-btn-primary:hover:not(:disabled) {
-  background: #2563d6;
+  background: var(--blue-strong);
   color: #fff;
 }
 
@@ -346,7 +346,7 @@
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
   color: var(--navy);
   font-size: 0.8rem;
   font-weight: 600;
@@ -369,7 +369,7 @@
   display: grid;
   padding: 20px;
   place-items: center;
-  background: rgb(20 43 74 / 45%);
+  background: rgb(47 45 41 / 45%);
 }
 
 .gp-modal {

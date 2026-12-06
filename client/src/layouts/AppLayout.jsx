@@ -2,15 +2,17 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth';
 import { useUIStore } from '../store/useUIStore';
+import NotificationBell from './NotificationBell';
+import Icon from '../components/Icon';
 
 const navigation = [
-  { label: 'Tổng quan', to: '/dashboard', icon: '▦' },
-  { label: 'Môn học', to: '/subjects', icon: '▤' },
-  { label: 'Công việc', to: '/tasks', icon: '✓' },
-  { label: 'Lịch học', to: '/schedule', icon: '▣' },
-  { label: 'Mục tiêu', to: '/goals', icon: '◎' },
-  { label: 'Nhóm học tập', to: '/groups', icon: '♧' },
-  { label: 'Thống kê', to: '/analytics', icon: '▥' },
+  { label: 'Tổng quan', to: '/dashboard', icon: 'dashboard' },
+  { label: 'Môn học', to: '/subjects', icon: 'book' },
+  { label: 'Công việc', to: '/tasks', icon: 'tasks' },
+  { label: 'Lịch học', to: '/schedule', icon: 'calendar' },
+  { label: 'Mục tiêu', to: '/goals', icon: 'target' },
+  { label: 'Nhóm học tập', to: '/groups', icon: 'users' },
+  { label: 'Thống kê', to: '/analytics', icon: 'chart' },
 ];
 
 function getInitials(name) {
@@ -82,7 +84,7 @@ export default function AppLayout() {
               onClick={() => setMobileMenuOpen(false)}
             >
               <span className="nav-icon" aria-hidden="true">
-                {item.icon}
+                <Icon name={item.icon} />
               </span>
               <span className="nav-label">{item.label}</span>
             </NavLink>
@@ -91,7 +93,7 @@ export default function AppLayout() {
         <div className="sidebar-bottom">
           <div className="sidebar-tip">
             <span className="tip-icon" aria-hidden="true">
-              ✦
+              <Icon name="sparkles" />
             </span>
             <div>
               <strong>Học tập có kế hoạch</strong>
@@ -116,7 +118,7 @@ export default function AppLayout() {
               title="Đăng xuất"
               aria-label="Đăng xuất"
             >
-              ↪
+              <Icon name="logout" />
             </button>
           </div>
         </div>
@@ -130,7 +132,7 @@ export default function AppLayout() {
             onClick={handleMenuToggle}
             aria-label="Thu gọn hoặc mở thanh điều hướng"
           >
-            <span aria-hidden="true">☰</span>
+            <Icon name="menu" />
           </button>
           <div className="breadcrumb">
             <span>StudyFlow</span>
@@ -141,13 +143,7 @@ export default function AppLayout() {
           </div>
           <div className="topbar-actions">
             <span className="today-label">{user?.name || 'Không gian của bạn'}</span>
-            <button
-              className="icon-button notification-button"
-              type="button"
-              aria-label="Thông báo"
-            >
-              ♧<i />
-            </button>
+            <NotificationBell />
             <span className="avatar topbar-avatar" title={user?.email || undefined}>
               {initials}
             </span>
