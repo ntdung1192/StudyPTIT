@@ -1,9 +1,11 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import { Availability } from '../models/Availability.js';
 import { Goal } from '../models/Goal.js';
 import { Schedule } from '../models/Schedule.js';
 import { Subject } from '../models/Subject.js';
 import { Task } from '../models/Task.js';
+import { User } from '../models/User.js';
 import {
   asyncRoute,
   fail,
@@ -184,12 +186,20 @@ router.get(
     res.json(data(await Schedule.find(filter).sort({ startsAt: 1 }).skip(skip).limit(limit)));
   })
 );
-const assertNoScheduleOverlap = async (ownerId, startsAt, endsAt, excludeId) => {
-  const filter = { ownerId, startsAt: { $lt: endsAt }, endsAt: { $gt: startsAt } };
-  if (excludeId) filter._id = { $ne: excludeId };
-  if (await Schedule.exists(filter))
-    fail(409, 'SCHEDULE_CONFLICT', 'Lịch bị trùng với một buổi học khác.');
-};
+// Kiểm tra trùng giờ rồi lưu trong cùng một transaction. Bước ghi vào User trước khiến hai request
+// tạo lịch cùng lúc của một người xung đột ghi; MongoDB chạy lại request sau và nó thấy buổi vừa tạo.
+const saveScheduleWithoutOverlap = (ownerId, doc) =>
+  mongoose.connection.transaction(async (session) => {
+    await User.updateOne({ _id: ownerId }, { $inc: { scheduleLock: 1 } }, { session });
+    const clash = await Schedule.exists({
+      ownerId,
+      _id: { $ne: doc._id },
+      startsAt: { $lt: doc.endsAt },
+      endsAt: { $gt: doc.startsAt },
+    }).session(session);
+    if (clash) fail(409, 'SCHEDULE_CONFLICT', 'Lịch bị trùng với một buổi học khác.');
+    await doc.save({ session });
+  });
 router.post(
   '/schedules',
   asyncRoute(async (req, res) => {
@@ -202,8 +212,7 @@ router.post(
       fail(404, 'NOT_FOUND', 'Không tìm thấy môn học.');
     if (taskId && !(await Task.exists({ _id: taskId, ownerId: req.user._id })))
       fail(404, 'NOT_FOUND', 'Không tìm thấy công việc.');
-    await assertNoScheduleOverlap(req.user._id, startsAt, endsAt);
-    const doc = await Schedule.create({
+    const doc = new Schedule({
       ownerId: req.user._id,
       subjectId,
       taskId,
@@ -213,6 +222,7 @@ router.post(
       location: optionalString(req.body.location, 'location', 200),
       notes: optionalString(req.body.notes, 'notes', 2000),
     });
+    await saveScheduleWithoutOverlap(req.user._id, doc);
     res.status(201).json(data(doc));
   })
 );
@@ -248,8 +258,7 @@ router.patch(
     if ('endsAt' in req.body) doc.endsAt = validDate(req.body.endsAt, 'endsAt');
     if (doc.endsAt <= doc.startsAt)
       fail(400, 'VALIDATION_ERROR', 'Giờ kết thúc phải sau giờ bắt đầu.');
-    await assertNoScheduleOverlap(req.user._id, doc.startsAt, doc.endsAt, doc._id);
-    await doc.save();
+    await saveScheduleWithoutOverlap(req.user._id, doc);
     res.json(data(doc));
   })
 );

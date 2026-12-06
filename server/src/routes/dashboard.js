@@ -36,28 +36,40 @@ router.get(
   asyncRoute(async (req, res) => {
     const now = new Date();
     const nextWeek = new Date(now.valueOf() + 7 * 86400000);
-    const [subjectCount, openTaskCount, upcomingTasks, upcomingSchedules, goals, groups] =
-      await Promise.all([
-        Subject.countDocuments({ ownerId: req.user._id }),
-        Task.countDocuments({ ownerId: req.user._id, status: { $ne: 'DONE' } }),
-        Task.find({
-          ownerId: req.user._id,
-          status: { $ne: 'DONE' },
-          dueAt: { $gte: now, $lte: nextWeek },
-        })
-          .sort({ dueAt: 1 })
-          .limit(10),
-        Schedule.find({ ownerId: req.user._id, startsAt: { $gte: now, $lte: nextWeek } })
-          .sort({ startsAt: 1 })
-          .limit(10),
-        Goal.find({ ownerId: req.user._id }).sort({ dueAt: 1 }).limit(10),
-        activeGroupsWithTasks(req.user._id, { _id: 1 }),
-      ]);
+    const [
+      subjectCount,
+      openTaskCount,
+      overdueTasks,
+      upcomingTasks,
+      upcomingSchedules,
+      goals,
+      groups,
+    ] = await Promise.all([
+      Subject.countDocuments({ ownerId: req.user._id }),
+      Task.countDocuments({ ownerId: req.user._id, status: { $ne: 'DONE' } }),
+      // Việc chưa xong đã quá hạn: trước đây bị ẩn vì chỉ lấy dueAt >= now.
+      Task.find({ ownerId: req.user._id, status: { $ne: 'DONE' }, dueAt: { $lt: now } })
+        .sort({ dueAt: 1 })
+        .limit(10),
+      Task.find({
+        ownerId: req.user._id,
+        status: { $ne: 'DONE' },
+        dueAt: { $gte: now, $lte: nextWeek },
+      })
+        .sort({ dueAt: 1 })
+        .limit(10),
+      Schedule.find({ ownerId: req.user._id, startsAt: { $gte: now, $lte: nextWeek } })
+        .sort({ startsAt: 1 })
+        .limit(10),
+      Goal.find({ ownerId: req.user._id }).sort({ dueAt: 1 }).limit(10),
+      activeGroupsWithTasks(req.user._id, { _id: 1 }),
+    ]);
     const groupTaskCount = groups.reduce((sum, group) => sum + group.tasks.length, 0);
     res.json({
       data: {
         subjectCount,
         openTaskCount,
+        overdueTasks: serialize(overdueTasks),
         upcomingTasks: serialize(upcomingTasks),
         upcomingSchedules: serialize(upcomingSchedules),
         goals: goals.map((goal) => ({
