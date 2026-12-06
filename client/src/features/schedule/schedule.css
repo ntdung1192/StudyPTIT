@@ -47,9 +47,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 18px;
-  border: 1px dashed #d6e0ed;
+  border: 1px dashed var(--line-strong);
   border-radius: 14px;
-  background: #fafcff;
+  background: var(--paper-soft);
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -139,7 +139,7 @@
 
 .sc-week-head {
   border-bottom: 1px solid var(--line);
-  background: #f8fafd;
+  background: var(--paper-soft);
 }
 
 .sc-day-head {
@@ -158,7 +158,7 @@
 }
 
 .sc-day-head.is-today {
-  background: #edf4ff;
+  background: var(--blue-soft);
   color: var(--blue);
 }
 
@@ -174,7 +174,7 @@
   position: absolute;
   right: 8px;
   transform: translateY(-50%);
-  color: #98a3b2;
+  color: var(--ink-faint);
   font-size: 0.68rem;
 }
 
@@ -189,14 +189,14 @@
     to bottom,
     transparent 0,
     transparent calc(var(--sc-hour) - 1px),
-    #eef2f8 calc(var(--sc-hour) - 1px),
-    #eef2f8 var(--sc-hour)
+    var(--hover) calc(var(--sc-hour) - 1px),
+    var(--hover) var(--sc-hour)
   );
   cursor: copy;
 }
 
 .sc-day-col.is-today {
-  background-color: #fbfdff;
+  background-color: var(--paper-soft);
 }
 
 .sc-free {
@@ -220,18 +220,18 @@
   border: 0;
   border-left: 4px solid var(--sc-color);
   border-radius: 7px;
-  background: color-mix(in srgb, var(--sc-color) 16%, #fff);
+  background: color-mix(in srgb, var(--sc-color) 16%, var(--surface));
   color: var(--navy);
   font-size: 0.74rem;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgb(25 48 82 / 12%);
+  box-shadow: 0 1px 3px rgb(80 60 20 / 12%);
 }
 
 .sc-event:hover,
 .sc-event:focus-visible {
   z-index: 2;
-  background: color-mix(in srgb, var(--sc-color) 26%, #fff);
+  background: color-mix(in srgb, var(--sc-color) 26%, var(--surface));
   outline: 2px solid var(--sc-color);
   outline-offset: 0;
 }
@@ -246,7 +246,7 @@
 .sc-event span,
 .sc-event em {
   overflow: hidden;
-  color: #52627a;
+  color: var(--muted);
   font-size: 0.7rem;
   font-style: normal;
   text-overflow: ellipsis;
@@ -294,7 +294,7 @@
   padding: 3px 8px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--navy);
   font-size: 0.74rem;
   font-weight: 600;
@@ -368,7 +368,7 @@
 
 .sc-time24-input input.sc-time24-seg:focus {
   border-color: transparent;
-  background: #edf4ff;
+  background: var(--blue-soft);
   outline: none;
 }
 
@@ -400,7 +400,7 @@
 
 .sc-time24-trigger:hover,
 .sc-time24-trigger.is-open {
-  background: #edf4ff;
+  background: var(--blue-soft);
   color: var(--blue);
 }
 
@@ -413,10 +413,10 @@
   width: 164px;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  border: 1px solid #d9e2ef;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--surface);
-  box-shadow: 0 14px 32px rgb(20 43 74 / 16%);
+  box-shadow: 0 14px 32px rgb(47 45 41 / 16%);
 }
 
 .sc-time24-col {
@@ -425,13 +425,13 @@
 }
 
 .sc-time24-col + .sc-time24-col {
-  border-left: 1px solid #eef2f8;
+  border-left: 1px solid var(--hover);
 }
 
 .sc-time24-col-head {
   padding: 6px 4px;
-  border-bottom: 1px solid #eef2f8;
-  background: #f8fafd;
+  border-bottom: 1px solid var(--hover);
+  background: var(--paper-soft);
   color: var(--muted);
   font-size: 0.7rem;
   font-weight: 700;
@@ -459,7 +459,7 @@
 }
 
 .sc-time24-list button:hover {
-  background: #f1f6ff;
+  background: var(--blue-soft);
   color: var(--blue);
 }
 
@@ -528,7 +528,7 @@
   z-index: 100;
   display: flex;
   justify-content: flex-end;
-  background: rgb(20 43 74 / 45%);
+  background: rgb(47 45 41 / 45%);
 }
 
 .sc-drawer {
@@ -576,7 +576,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: #f4f7fb;
+  background: var(--paper-soft);
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 600;
@@ -589,13 +589,13 @@
   flex: 0 0 20px;
   place-items: center;
   border-radius: 50%;
-  background: #dbe3ef;
+  background: var(--line-strong);
   color: #fff;
   font-size: 0.7rem;
 }
 
 .sc-steps li.is-current {
-  background: #edf4ff;
+  background: var(--blue-soft);
   color: var(--blue);
 }
 

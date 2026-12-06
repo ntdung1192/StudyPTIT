@@ -72,8 +72,8 @@
     to top,
     transparent 0,
     transparent 49%,
-    #f3f6fb 49%,
-    #f3f6fb 50%,
+    var(--paper-soft) 49%,
+    var(--paper-soft) 50%,
     transparent 50%
   );
 }
@@ -106,7 +106,7 @@
 .an-bar-fill {
   width: 100%;
   border-radius: 7px 7px 2px 2px;
-  background: #b9d2fd;
+  background: var(--blue-line);
   transition:
     height 220ms ease,
     background 150ms ease;
@@ -120,7 +120,7 @@
 .an-bar-fill.is-empty {
   height: 3px;
   border-radius: 3px;
-  background: #edf1f7;
+  background: var(--hover);
 }
 
 .an-chart-labels {
@@ -132,7 +132,7 @@
 .an-bar-label {
   display: grid;
   justify-items: center;
-  color: #8a97a9;
+  color: var(--ink-faint);
   font-size: 0.68rem;
   text-align: center;
   white-space: nowrap;
@@ -159,7 +159,7 @@
   margin-top: 18px;
   overflow: hidden;
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
 }
 
 .an-seg-done {
@@ -171,7 +171,7 @@
 }
 
 .an-seg-todo {
-  background: #cbd6e6;
+  background: var(--line-strong);
 }
 
 .an-stat-rows {
@@ -189,7 +189,7 @@
   gap: 12px;
   padding: 9px 12px;
   border-radius: 10px;
-  background: #f8fafd;
+  background: var(--paper-soft);
   font-size: 0.84rem;
 }
 
@@ -215,7 +215,7 @@
 }
 
 .an-dot-todo {
-  background: #9fb0c7;
+  background: var(--line-strong);
 }
 
 .an-dot-overdue {
@@ -281,7 +281,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
 }
 
 .an-meter i {
@@ -304,7 +304,7 @@
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fafcff;
+  background: var(--paper-soft);
 }
 
 .an-mini-box span {
@@ -320,7 +320,7 @@
 .an-divider {
   height: 1px;
   margin: 18px 0;
-  background: #eef2f8;
+  background: var(--hover);
 }
 
 @media (max-width: 960px) {

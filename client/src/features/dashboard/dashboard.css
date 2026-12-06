@@ -33,7 +33,7 @@
   display: block;
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #eef2f8 25%, #f8fafd 37%, #eef2f8 63%);
+  background: linear-gradient(90deg, var(--hover) 25%, var(--paper-soft) 37%, var(--hover) 63%);
   background-size: 200% 100%;
   animation: sd-shimmer 1.4s ease infinite;
 }
@@ -140,7 +140,7 @@
 }
 
 .sd-btn-primary:hover {
-  background: #2467e6;
+  background: var(--blue-strong);
   color: #fff;
 }
 
@@ -157,7 +157,7 @@
   justify-items: center;
   gap: 10px;
   padding: 8px 0;
-  color: #9aa6b7;
+  color: var(--ink-faint);
   text-align: center;
 }
 
@@ -174,8 +174,8 @@
   height: 38px;
   place-items: center;
   border-radius: 11px;
-  background: #f4f7fb;
-  color: #91a0b4;
+  background: var(--paper-soft);
+  color: var(--ink-faint);
 }
 
 .sd-empty-actions {
@@ -224,7 +224,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #f0f3f8;
+  border-bottom: 1px solid var(--line);
 }
 
 .sd-list li:last-child {
@@ -243,7 +243,7 @@
 
 .sd-time small,
 .sd-item-main small {
-  color: #98a3b2;
+  color: var(--ink-faint);
   font-size: 0.72rem;
   font-weight: 400;
 }
@@ -268,7 +268,7 @@
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
   color: var(--muted);
   font-size: 0.7rem;
   font-weight: 600;
@@ -290,7 +290,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: #eef2f8;
+  background: var(--hover);
 }
 
 .sd-progress i {
@@ -316,7 +316,7 @@
   margin: 12px 0 0;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #f7faff;
+  background: var(--blue-soft);
   color: var(--muted);
   font-size: 0.8rem;
 }

@@ -6,14 +6,14 @@
 .crud-panel {
   margin-bottom: 18px;
   padding: 22px;
-  border: 1px solid #e8edf4;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .crud-panel h2 {
   margin: 0 0 16px;
-  color: #142b4a;
+  color: var(--navy);
   font-size: 1rem;
 }
 
@@ -24,16 +24,16 @@
   z-index: 2;
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--danger-border);
   border-radius: 10px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
   font-size: 0.86rem;
 }
 
 .crud-note {
   margin: 0;
-  color: #8794a7;
+  color: var(--ink-faint);
   font-size: 0.86rem;
 }
 
@@ -61,7 +61,7 @@
 }
 
 .crud-field label {
-  color: #34445d;
+  color: var(--ink-2);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -72,10 +72,10 @@
   width: 100%;
   min-height: 40px;
   padding: 8px 12px;
-  border: 1px solid #d9e1ec;
+  border: 1px solid var(--line-strong);
   border-radius: 9px;
-  background: #fbfcfe;
-  color: #142b4a;
+  background: var(--paper-soft);
+  color: var(--navy);
 }
 
 .crud-actions {
@@ -87,17 +87,17 @@
 .crud-btn {
   min-height: 40px;
   padding: 0 16px;
-  border: 1px solid #d9e1ec;
+  border: 1px solid var(--line-strong);
   border-radius: 9px;
-  background: #fff;
-  color: #34445d;
+  background: var(--surface);
+  color: var(--ink-2);
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crud-btn:hover:not(:disabled) {
-  background: #f3f7ff;
+  background: var(--blue-soft);
 }
 
 .crud-btn:disabled {
@@ -106,18 +106,18 @@
 }
 
 .crud-btn-primary {
-  border-color: #3478f6;
-  background: #3478f6;
+  border-color: var(--blue);
+  background: var(--blue);
   color: #fff;
 }
 
 .crud-btn-primary:hover:not(:disabled) {
-  background: #2467e6;
+  background: var(--blue-strong);
 }
 
 .crud-btn-danger {
-  border-color: #fecaca;
-  color: #b91c1c;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .crud-btn-small {
@@ -142,7 +142,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid #e8edf4;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -157,13 +157,13 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #142b4a;
+  color: var(--navy);
   font-weight: 600;
 }
 
 .crud-item-text {
   margin: 4px 0 0;
-  color: #5d6b80;
+  color: var(--muted);
   font-size: 0.86rem;
 }
 
@@ -172,7 +172,7 @@
   flex-wrap: wrap;
   gap: 2px 16px;
   margin: 6px 0 0;
-  color: #7c899b;
+  color: var(--ink-faint);
   font-size: 0.8rem;
 }
 
@@ -205,7 +205,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 10px;
-  color: #34445d;
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -244,9 +244,9 @@
   justify-content: space-between;
   gap: 10px;
   padding: 6px 10px;
-  border: 1px solid #e8edf4;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: #34445d;
+  color: var(--ink-2);
   font-size: 0.86rem;
 }
 
@@ -254,7 +254,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #34445d;
+  color: var(--ink-2);
   font-size: 0.86rem;
   cursor: pointer;
 }
