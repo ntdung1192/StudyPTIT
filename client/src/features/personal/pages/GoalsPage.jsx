@@ -129,7 +129,7 @@ export default function GoalsPage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW PRO</p>
+          <p className="eyebrow">STUDYFLOW</p>
           <h1>Mục tiêu</h1>
           <p className="page-description">
             Chia mục tiêu thành các việc cần làm. Xong việc nào thì tick, thanh tiến độ tự chạy.

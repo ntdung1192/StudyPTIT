@@ -65,13 +65,11 @@ export default function AppLayout() {
         <NavLink
           className="brand"
           to="/dashboard"
-          aria-label="StudyFlow Pro - Tổng quan"
+          aria-label="StudyFlow - Tổng quan"
           onClick={() => setMobileMenuOpen(false)}
         >
           <span className="brand-mark">S</span>
-          <span className="brand-name">
-            StudyFlow <b>Pro</b>
-          </span>
+          <span className="brand-name">StudyFlow</span>
         </NavLink>
         <p className="nav-caption">KHÔNG GIAN HỌC TẬP</p>
         <nav className="primary-nav" aria-label="Điều hướng chính">

@@ -16,7 +16,7 @@ export default function WorkspacePage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW PRO</p>
+          <p className="eyebrow">STUDYFLOW</p>
           <h1>{title}</h1>
           <p className="page-description">{description}</p>
         </div>

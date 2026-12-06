@@ -1,4 +1,4 @@
-# StudyFlow Pro – Phạm vi MVP
+# StudyFlow – Phạm vi MVP
 
 **Trạng thái:** Đã thống nhất trong nhóm  
 **Mục đích:** Làm mốc chung để phân công, thiết kế dữ liệu và API, đồng thời kiểm soát phạm vi phát triển.
