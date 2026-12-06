@@ -29,7 +29,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
-      <h1 className="auth-brand">StudyFlow</h1>
+      <h1 className="auth-brand">StudyPTIT</h1>
       <h2 className="auth-title">Đăng nhập</h2>
 
       <form className="auth-form" onSubmit={handleSubmit}>

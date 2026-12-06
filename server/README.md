@@ -1,4 +1,4 @@
-# StudyFlow – Backend API
+# StudyPTIT – Backend API
 
 Backend dùng Node.js, Express, MongoDB/Mongoose, bcryptjs và JWT. Contract endpoint nằm tại [`../docs/api-contract.md`](../docs/api-contract.md); schema ở [`../docs/database-design.md`](../docs/database-design.md).
 

@@ -1,8 +1,8 @@
-﻿# StudyFlow - AI Instructions
+﻿# StudyPTIT - AI Instructions
 
 ## Project
 
-StudyFlow is a full-stack study management and team collaboration application.
+StudyPTIT is a full-stack study management and team collaboration application.
 
 ## Technology
 

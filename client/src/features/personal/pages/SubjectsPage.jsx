@@ -105,7 +105,7 @@ export default function SubjectsPage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW</p>
+          <p className="eyebrow">STUDYPTIT</p>
           <h1>Môn học</h1>
           <p className="page-description">Thêm, sửa và xóa các môn học của bạn.</p>
         </div>

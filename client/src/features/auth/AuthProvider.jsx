@@ -77,7 +77,17 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
-  const logout = useCallback(() => {
+  const changePassword = useCallback(async ({ currentPassword, newPassword }) => {
+    const data = await api.patch('/auth/password', { currentPassword, newPassword });
+    // Server thu hồi token cũ và trả token mới cho phiên hiện tại.
+    setAuthToken(data.token);
+    setUser(data.user);
+    return data.user;
+  }, []);
+
+  const logout = useCallback(async () => {
+    // Báo server thu hồi token; vẫn đăng xuất ở trình duyệt nếu mạng lỗi.
+    if (getAuthToken()) await api.post('/auth/logout').catch(() => {});
     setAuthToken(null);
     setUser(null);
   }, []);
@@ -91,6 +101,7 @@ export function AuthProvider({ children }) {
     logout,
     refreshUser,
     updateProfile,
+    changePassword,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
