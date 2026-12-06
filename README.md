@@ -1,4 +1,4 @@
-# StudyFlow Pro
+# StudyFlow
 
 Ứng dụng quản lý việc học cá nhân và phối hợp học tập theo nhóm. MVP đã được thống nhất. Frontend dùng React/Vite; backend dùng Express và MongoDB/Mongoose.
 

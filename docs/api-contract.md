@@ -1,4 +1,4 @@
-# StudyFlow Pro – API Contract (MVP)
+# StudyFlow – API Contract (MVP)
 
 **Trạng thái:** Contract triển khai theo phạm vi MVP đã thống nhất; dùng chung với [requirements.md](./requirements.md) và [database-design.md](./database-design.md).
 **Base path:** `/api/v1`

@@ -1,4 +1,4 @@
-# StudyFlow Pro – Thiết kế Database (MVP)
+# StudyFlow – Thiết kế Database (MVP)
 
 **Trạng thái:** Thiết kế triển khai theo phạm vi MVP đã thống nhất.
 **Database:** MongoDB với Mongoose.  
