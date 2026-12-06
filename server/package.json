@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch --env-file=.env src/index.js",
+    "dev": "node --watch-path=src --env-file=.env src/index.js",
     "start": "node --env-file=.env src/index.js",
     "test": "node --test",
     "db:init": "node --env-file=.env src/db/init.js",
