@@ -15,6 +15,22 @@ import {
 
 const router = Router();
 router.use(requireAuth);
+
+// Nhóm ACTIVE của người dùng kèm nhiệm vụ nhóm, gộp trong một lượt gọi DB thay vì hai lượt nối tiếp.
+const activeGroupsWithTasks = (userId, taskFields) =>
+  GroupMember.aggregate([
+    { $match: { userId, status: 'ACTIVE' } },
+    {
+      $lookup: {
+        from: GroupTask.collection.name,
+        localField: 'groupId',
+        foreignField: 'groupId',
+        pipeline: [{ $project: taskFields }],
+        as: 'tasks',
+      },
+    },
+    { $project: { tasks: 1 } },
+  ]);
 router.get(
   '/dashboard/summary',
   asyncRoute(async (req, res) => {
@@ -35,11 +51,9 @@ router.get(
           .sort({ startsAt: 1 })
           .limit(10),
         Goal.find({ ownerId: req.user._id }).sort({ dueAt: 1 }).limit(10),
-        GroupMember.find({ userId: req.user._id, status: 'ACTIVE' }).distinct('groupId'),
+        activeGroupsWithTasks(req.user._id, { _id: 1 }),
       ]);
-    const groupTaskCount = groups.length
-      ? await GroupTask.countDocuments({ groupId: { $in: groups } })
-      : 0;
+    const groupTaskCount = groups.reduce((sum, group) => sum + group.tasks.length, 0);
     res.json({
       data: {
         subjectCount,
@@ -64,7 +78,7 @@ router.get(
     const now = new Date();
     const range = resolveAnalyticsRange(days, timeZone, now);
 
-    const [tasks, schedules, subjects, goals, activeGroupIds] = await Promise.all([
+    const [tasks, schedules, subjects, goals, activeGroups] = await Promise.all([
       Task.find({ ownerId: req.user._id }).select('status dueAt estimatedMinutes').lean(),
       Schedule.find({
         ownerId: req.user._id,
@@ -75,14 +89,9 @@ router.get(
         .lean(),
       Subject.find({ ownerId: req.user._id }).select('name code').lean(),
       Goal.find({ ownerId: req.user._id }).sort({ createdAt: -1 }),
-      GroupMember.find({ userId: req.user._id, status: 'ACTIVE' }).distinct('groupId'),
+      activeGroupsWithTasks(req.user._id, { assigneeId: 1, status: 1, dueAt: 1 }),
     ]);
-
-    const groupTasks = activeGroupIds.length
-      ? await GroupTask.find({ groupId: { $in: activeGroupIds } })
-          .select('assigneeId status dueAt')
-          .lean()
-      : [];
+    const groupTasks = activeGroups.flatMap((group) => group.tasks);
 
     const summary = buildAnalyticsSummary({
       range,
@@ -90,7 +99,7 @@ router.get(
       schedules,
       subjects,
       goals,
-      groupCount: activeGroupIds.length,
+      groupCount: activeGroups.length,
       groupTasks,
       userId: req.user._id,
       now,

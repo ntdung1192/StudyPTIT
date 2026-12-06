@@ -7,7 +7,8 @@ export async function connectDatabase() {
     throw new Error('MONGODB_URI is not set. Create server/.env from server/.env.example.');
   }
 
-  await mongoose.connect(MONGODB_URI);
+  // Giữ sẵn kết nối tới Atlas: mỗi kết nối mới mất ~300ms bắt tay TLS, nên các truy vấn song song bị chậm nếu pool phải mở thêm.
+  await mongoose.connect(MONGODB_URI, { minPoolSize: 20 });
   return mongoose.connection;
 }
 
