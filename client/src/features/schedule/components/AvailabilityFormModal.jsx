@@ -100,14 +100,17 @@ function Time24Input({ value, onChange, asEnd = false, label }) {
     }
   }
 
-  function handleHourBlur() {
-    if (!rawHour) return;
-    const padded = rawHour.padStart(2, '0');
+  // Đọc giá trị từ ô nhập: khi gõ đủ 2 số, focus nhảy sang phút trước khi React kịp render lại,
+  // nên `rawHour` lúc này vẫn là giá trị cũ (vd. "1" thay vì "15").
+  function handleHourBlur(event) {
+    const hour = event.target.value;
+    if (!hour) return;
+    const padded = hour.padStart(2, '0');
     if (asEnd && padded === '24') {
       onChange('24:00');
       return;
     }
-    if (padded !== rawHour) {
+    if (padded !== hour) {
       onChange(`${padded}:${rawMinute || '00'}`);
     }
   }
