@@ -15,6 +15,9 @@ export const requireAuth = asyncRoute(async (req, res, next) => {
   }
   const user = await User.findById(payload.sub);
   if (!user) fail(401, 'UNAUTHENTICATED', 'Tài khoản không còn tồn tại.');
+  // Token phát trước lần đăng xuất hoặc đổi mật khẩu gần nhất thì không còn dùng được.
+  if ((payload.ver ?? 0) !== (user.tokenVersion ?? 0))
+    fail(401, 'UNAUTHENTICATED', 'Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.');
   req.user = user;
   next();
 });

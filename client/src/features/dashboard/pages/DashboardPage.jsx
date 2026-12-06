@@ -187,14 +187,16 @@ export default function DashboardPage() {
 
         <DataPanel
           title="Việc cần hoàn thành"
-          subtitle="Đến hạn trong 7 ngày tới"
+          subtitle="Quá hạn và đến hạn trong 7 ngày tới"
           aside={
             <Link className="sd-more" to="/tasks">
               Xem tất cả
             </Link>
           }
           state={summary}
-          isEmpty={(value) => value.upcomingTasks.length === 0}
+          isEmpty={(value) =>
+            value.upcomingTasks.length === 0 && (value.overdueTasks ?? []).length === 0
+          }
           empty={
             <EmptyMessage
               icon={<Icon name="tasks" />}
@@ -208,6 +210,18 @@ export default function DashboardPage() {
         >
           {(value) => (
             <ul className="sd-list">
+              {(value.overdueTasks ?? []).map((task) => (
+                <li key={task.id}>
+                  <span className="sd-item-main">
+                    <strong>{task.title}</strong>
+                    <small>
+                      Hạn {formatDateTime(task.dueAt, timeZone)} ·{' '}
+                      {formatDuration(task.estimatedMinutes)}
+                    </small>
+                  </span>
+                  <span className="sd-pill sd-pill-overdue">Quá hạn</span>
+                </li>
+              ))}
               {value.upcomingTasks.map((task) => (
                 <li key={task.id}>
                   <span className="sd-item-main">

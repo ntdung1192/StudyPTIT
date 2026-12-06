@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import { GroupMember } from '../models/GroupMember.js';
 import { GroupTask } from '../models/GroupTask.js';
 import { StudyGroup } from '../models/StudyGroup.js';
@@ -68,22 +69,19 @@ router.get(
 router.post(
   '/groups',
   asyncRoute(async (req, res) => {
-    const group = await StudyGroup.create({
+    const group = new StudyGroup({
       name: requiredString(req.body.name, 'name', 120),
       description: optionalString(req.body.description, 'description', 1000),
       ownerId: req.user._id,
     });
-    try {
-      await GroupMember.create({
-        groupId: group._id,
-        userId: req.user._id,
-        status: 'ACTIVE',
-        joinedAt: new Date(),
-      });
-    } catch (error) {
-      await group.deleteOne();
-      throw error;
-    }
+    // Nhóm và dòng thành viên OWNER được ghi cùng nhau: lỗi ở bước nào thì không bước nào được lưu.
+    await mongoose.connection.transaction(async (session) => {
+      await group.save({ session });
+      await GroupMember.create(
+        [{ groupId: group._id, userId: req.user._id, status: 'ACTIVE', joinedAt: new Date() }],
+        { session }
+      );
+    });
     res.status(201).json(data({ ...group.toObject(), role: 'OWNER' }));
   })
 );
@@ -126,6 +124,19 @@ router.get(
         .limit(limit),
     ]);
     res.json({ data: members.filter((m) => m.userId).map((m) => memberDto(m, group.ownerId)) });
+  })
+);
+router.delete(
+  '/groups/:groupId',
+  asyncRoute(async (req, res) => {
+    const { group } = await owner(req.params.groupId, req.user._id);
+    // Xóa nhóm kèm toàn bộ thành viên, lời mời và nhiệm vụ nhóm trong một transaction.
+    await mongoose.connection.transaction(async (session) => {
+      await GroupTask.deleteMany({ groupId: group._id }, { session });
+      await GroupMember.deleteMany({ groupId: group._id }, { session });
+      await group.deleteOne({ session });
+    });
+    res.status(204).end();
   })
 );
 router.post(

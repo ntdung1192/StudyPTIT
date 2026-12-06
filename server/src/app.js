@@ -10,6 +10,19 @@ import { requireJwtSecret } from './middleware/auth.js';
 requireJwtSecret();
 const app = express();
 app.disable('x-powered-by');
+// Header bảo mật cho một API chỉ trả JSON (viết tay thay vì thêm thư viện helmet).
+// Không bật CORS: frontend gọi cùng origin qua proxy, nên trình duyệt chặn mọi trang web khác gọi API.
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    'Cache-Control': 'no-store',
+  });
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
 app.use((req, _res, next) => {
   if (req.body === undefined) {

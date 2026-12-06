@@ -23,6 +23,8 @@ export default function GroupDetailPage() {
   const [showEdit, setShowEdit] = useState(false);
   const [showLeave, setShowLeave] = useState(false);
   const [isLeaving, setLeaving] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
+  const [isDeleting, setDeleting] = useState(false);
 
   const [refreshKey, setRefreshKey] = useState(0);
   const reload = useCallback(() => setRefreshKey((key) => key + 1), []);
@@ -56,6 +58,18 @@ export default function GroupDetailPage() {
       setShowLeave(false);
       setActionError(getErrorMessage(err));
       setLeaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    setDeleting(true);
+    try {
+      await groupsApi.remove(groupId);
+      navigate('/groups', { replace: true });
+    } catch (err) {
+      setShowDelete(false);
+      setActionError(getErrorMessage(err));
+      setDeleting(false);
     }
   }
 
@@ -106,9 +120,18 @@ export default function GroupDetailPage() {
         </div>
         <div className="gp-header-actions">
           {isOwner ? (
-            <button type="button" className="gp-btn" onClick={() => setShowEdit(true)}>
-              Sửa nhóm
-            </button>
+            <>
+              <button type="button" className="gp-btn" onClick={() => setShowEdit(true)}>
+                Sửa nhóm
+              </button>
+              <button
+                type="button"
+                className="gp-btn gp-btn-danger"
+                onClick={() => setShowDelete(true)}
+              >
+                Xóa nhóm
+              </button>
+            </>
           ) : null}
           {isOwner ? (
             <button
@@ -196,6 +219,18 @@ export default function GroupDetailPage() {
           busy={isLeaving}
           onConfirm={handleLeave}
           onCancel={() => setShowLeave(false)}
+        />
+      ) : null}
+
+      {showDelete ? (
+        <ConfirmModal
+          title="Xóa nhóm"
+          message={`Xóa vĩnh viễn nhóm "${group.name}" cùng toàn bộ thành viên, lời mời và nhiệm vụ nhóm? Không thể hoàn tác.`}
+          confirmLabel="Xóa nhóm"
+          danger
+          busy={isDeleting}
+          onConfirm={handleDelete}
+          onCancel={() => setShowDelete(false)}
         />
       ) : null}
     </main>

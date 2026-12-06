@@ -15,6 +15,7 @@ export const groupsApi = {
   get: (groupId) => api.get(`/groups/${groupId}`),
   create: (body) => api.post('/groups', body),
   update: (groupId, body) => api.patch(`/groups/${groupId}`, body),
+  remove: (groupId) => api.delete(`/groups/${groupId}`),
 
   // Thành viên
   members: (groupId) => api.get(`/groups/${groupId}/members?limit=100`),
