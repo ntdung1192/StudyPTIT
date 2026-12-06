@@ -66,4 +66,34 @@ describe('planner service', () => {
       { taskId: 'too-long-task', reason: 'NO_SLOT_BEFORE_DUE_DATE' },
     ]);
   });
+
+  it('skips tasks that already have a linked study session', () => {
+    const timeZone = 'Asia/Ho_Chi_Minh';
+    const range = resolvePlannerRange('2026-11-16', '2026-11-16', timeZone);
+    const now = localToUtc('2026-11-16', 300, timeZone);
+
+    const result = buildPlannerSuggestions({
+      startDate: range.startDate,
+      days: range.days,
+      timeZone,
+      now,
+      availability: [{ dayOfWeek: 1, startMinute: 360, endMinute: 540 }],
+      schedules: [],
+      scheduledTaskIds: ['planned-task'],
+      tasks: [
+        {
+          _id: 'planned-task',
+          dueAt: localToUtc('2026-11-16', 600, timeZone),
+          estimatedMinutes: 60,
+        },
+        { _id: 'new-task', dueAt: localToUtc('2026-11-16', 600, timeZone), estimatedMinutes: 60 },
+      ],
+    });
+
+    assert.deepEqual(
+      result.suggestions.map((item) => item.taskId),
+      ['new-task']
+    );
+    assert.deepEqual(result.unscheduledTasks, []);
+  });
 });
