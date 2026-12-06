@@ -10,6 +10,7 @@ import GoalsPage from './features/personal/pages/GoalsPage';
 import SubjectsPage from './features/personal/pages/SubjectsPage';
 import TasksPage from './features/personal/pages/TasksPage';
 import SchedulePage from './features/schedule/pages/SchedulePage';
+import ProfilePage from './features/auth/pages/ProfilePage';
 import AppLayout from './layouts/AppLayout';
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
             <Route path="/groups" element={<GroupsPage />} />
             <Route path="/groups/:groupId" element={<GroupDetailPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
