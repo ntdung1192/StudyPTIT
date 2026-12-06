@@ -1,4 +1,4 @@
-# StudyFlow – Tiến độ dự án
+# StudyPTIT – Tiến độ dự án
 
 **Cập nhật lần cuối:** 17/11/2026
 **Giai đoạn hiện tại:** MVP đã được nhóm thống nhất. Backend nền và API MVP đã được triển khai trong repo; bước tiếp theo là chạy tích hợp với MongoDB, xử lý phát hiện khi vận hành, rồi bàn giao cho nhóm tập trung frontend.

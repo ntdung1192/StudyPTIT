@@ -1,4 +1,4 @@
-# StudyFlow API – hướng dẫn cho frontend
+# StudyPTIT API – hướng dẫn cho frontend
 
 Contract triển khai: [`api-contract.md`](./api-contract.md). Base path là `/api/v1`; chạy local qua Vite bằng `/api/v1/...` hoặc gọi server ở `http://127.0.0.1:4000/api/v1/...`.
 

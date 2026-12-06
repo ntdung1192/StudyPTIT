@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 import { requireAuth } from './auth.js';
 
-process.env.JWT_SECRET ||= 'test-secret-key-for-studyflow-unit-tests-12345';
+process.env.JWT_SECRET ||= 'test-secret-key-for-studyptit-unit-tests-12345';
 
 describe('requireAuth', () => {
   it('looks the user up only once when several routers run it on the same request', async (t) => {

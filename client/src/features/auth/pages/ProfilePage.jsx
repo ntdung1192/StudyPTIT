@@ -39,7 +39,7 @@ export default function ProfilePage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW</p>
+          <p className="eyebrow">STUDYPTIT</p>
           <h1>Hồ sơ cá nhân</h1>
           <p className="page-description">Cập nhật tên hiển thị và múi giờ của bạn.</p>
         </div>

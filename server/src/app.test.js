@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events';
 import { IncomingMessage } from 'node:http';
 import { describe, it } from 'node:test';
 
-process.env.JWT_SECRET ||= 'test-secret-key-for-studyflow-unit-tests-12345';
+process.env.JWT_SECRET ||= 'test-secret-key-for-studyptit-unit-tests-12345';
 
 const { default: app } = await import('./app.js');
 

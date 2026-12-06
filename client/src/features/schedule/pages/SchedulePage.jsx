@@ -124,7 +124,7 @@ export default function SchedulePage() {
     <main className="workspace-page gp-page sc-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW</p>
+          <p className="eyebrow">STUDYPTIT</p>
           <h1>Lịch học</h1>
           <p className="page-description">
             Quản lý buổi học theo tuần, khung giờ rảnh và để Smart Planner gợi ý lịch học.

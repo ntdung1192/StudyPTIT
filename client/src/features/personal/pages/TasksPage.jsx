@@ -130,7 +130,7 @@ export default function TasksPage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW</p>
+          <p className="eyebrow">STUDYPTIT</p>
           <h1>Công việc</h1>
           <p className="page-description">Theo dõi bài tập, thời hạn và trạng thái hoàn thành.</p>
         </div>

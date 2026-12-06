@@ -1,4 +1,4 @@
-# StudyFlow – Đặc tả yêu cầu MVP
+# StudyPTIT – Đặc tả yêu cầu MVP
 
 **Trạng thái:** Phạm vi MVP đã được nhóm thống nhất
 **Phạm vi:** Đặc tả triển khai theo phạm vi MVP đã thống nhất.
@@ -6,7 +6,7 @@
 
 ## 1. Mục tiêu và người dùng
 
-StudyFlow giúp sinh viên quản lý việc học cá nhân và phối hợp các nhiệm vụ học tập theo nhóm. Mỗi người dùng có tài khoản riêng. Dữ liệu cá nhân mặc định chỉ người sở hữu truy cập được; dữ liệu nhóm chỉ thành viên đang hoạt động trong nhóm truy cập được.
+StudyPTIT giúp sinh viên quản lý việc học cá nhân và phối hợp các nhiệm vụ học tập theo nhóm. Mỗi người dùng có tài khoản riêng. Dữ liệu cá nhân mặc định chỉ người sở hữu truy cập được; dữ liệu nhóm chỉ thành viên đang hoạt động trong nhóm truy cập được.
 
 ## 2. Quy ước chung
 

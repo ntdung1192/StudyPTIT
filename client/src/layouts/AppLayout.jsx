@@ -67,11 +67,11 @@ export default function AppLayout() {
         <NavLink
           className="brand"
           to="/dashboard"
-          aria-label="StudyFlow - Tổng quan"
+          aria-label="StudyPTIT - Tổng quan"
           onClick={() => setMobileMenuOpen(false)}
         >
           <span className="brand-mark">S</span>
-          <span className="brand-name">StudyFlow</span>
+          <span className="brand-name">StudyPTIT</span>
         </NavLink>
         <p className="nav-caption">KHÔNG GIAN HỌC TẬP</p>
         <nav className="primary-nav" aria-label="Điều hướng chính">
@@ -135,7 +135,7 @@ export default function AppLayout() {
             <Icon name="menu" />
           </button>
           <div className="breadcrumb">
-            <span>StudyFlow</span>
+            <span>StudyPTIT</span>
             <span className="breadcrumb-separator">/</span>
             <strong>
               {currentNav?.label || (pathname === '/profile' ? 'Hồ sơ cá nhân' : 'Khu vực học tập')}
