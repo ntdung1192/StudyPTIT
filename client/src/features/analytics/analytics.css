@@ -1,0 +1,337 @@
+/* CSS riêng cho trang Thống kê (/analytics). Mọi class đều có tiền tố "an-". */
+
+.an-range-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.an-range-tabs button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.an-range-tabs button:hover {
+  color: var(--navy);
+}
+
+.an-range-tabs button.is-active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.an-dim {
+  opacity: 0.65;
+  transition: opacity 150ms ease;
+}
+
+.an-note-danger {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.an-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.an-grid-equal {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Biểu đồ cột thời gian học theo ngày */
+.an-chart {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.an-chart-bars {
+  display: grid;
+  height: 200px;
+  align-items: end;
+  gap: 6px;
+  padding: 16px 8px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(
+    to top,
+    transparent 0,
+    transparent 49%,
+    var(--paper-soft) 49%,
+    var(--paper-soft) 50%,
+    transparent 50%
+  );
+}
+
+.an-bar-col {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.an-bar-value {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.an-bar-track {
+  display: flex;
+  width: 100%;
+  max-width: 38px;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.an-bar-fill {
+  width: 100%;
+  border-radius: 7px 7px 2px 2px;
+  background: var(--blue-line);
+  transition:
+    height 220ms ease,
+    background 150ms ease;
+}
+
+.an-bar-col:hover .an-bar-fill,
+.an-bar-fill.is-peak {
+  background: var(--blue);
+}
+
+.an-bar-fill.is-empty {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--hover);
+}
+
+.an-chart-labels {
+  display: grid;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.an-bar-label {
+  display: grid;
+  justify-items: center;
+  color: var(--ink-faint);
+  font-size: 0.68rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.an-bar-label b {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.an-chart-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Phân bổ công việc */
+.an-stacked {
+  display: flex;
+  height: 12px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+}
+
+.an-seg-done {
+  background: #36a477;
+}
+
+.an-seg-progress {
+  background: #e89a37;
+}
+
+.an-seg-todo {
+  background: var(--line-strong);
+}
+
+.an-stat-rows {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.an-stat-rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--paper-soft);
+  font-size: 0.84rem;
+}
+
+.an-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+}
+
+.an-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.an-dot-done {
+  background: #36a477;
+}
+
+.an-dot-progress {
+  background: #e89a37;
+}
+
+.an-dot-todo {
+  background: var(--line-strong);
+}
+
+.an-dot-overdue {
+  background: #dc2626;
+}
+
+.an-stat-rows strong {
+  color: var(--navy);
+  font-size: 0.88rem;
+}
+
+.an-subnote {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Thời gian theo môn học */
+.an-subject-list {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.an-subject-item {
+  display: grid;
+  gap: 6px;
+}
+
+.an-subject-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.an-subject-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.an-subject-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-subject-meta {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.an-meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+}
+
+.an-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Nhóm học tập trong trang Thống kê */
+.an-group-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.an-mini-box {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+}
+
+.an-mini-box span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.an-mini-box strong {
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.an-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: var(--hover);
+}
+
+@media (max-width: 960px) {
+  .an-grid,
+  .an-grid-equal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .an-group-boxes {
+    grid-template-columns: 1fr;
+  }
+}

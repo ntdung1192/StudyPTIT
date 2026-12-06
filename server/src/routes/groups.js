@@ -20,10 +20,11 @@ router.use(requireAuth);
 const data = (value) => ({ data: serialize(value) });
 async function membership(groupId, userId) {
   objectId(groupId, 'groupId');
-  const group = await StudyGroup.findById(groupId);
-  if (!group) fail(404, 'NOT_FOUND', 'Không tìm thấy nhóm.');
-  const member = await GroupMember.findOne({ groupId, userId, status: 'ACTIVE' });
-  if (!member) fail(404, 'NOT_FOUND', 'Không tìm thấy nhóm.');
+  const [group, member] = await Promise.all([
+    StudyGroup.findById(groupId),
+    GroupMember.findOne({ groupId, userId, status: 'ACTIVE' }),
+  ]);
+  if (!group || !member) fail(404, 'NOT_FOUND', 'Không tìm thấy nhóm.');
   return { group, member, isOwner: String(group.ownerId) === String(userId) };
 }
 async function owner(groupId, userId) {
@@ -113,16 +114,17 @@ router.patch(
 router.get(
   '/groups/:groupId/members',
   asyncRoute(async (req, res) => {
-    const { group } = await membership(req.params.groupId, req.user._id);
+    const groupId = objectId(req.params.groupId, 'groupId');
     const { skip, limit } = pageOptions(req.query);
-    const members = await GroupMember.find({
-      groupId: group._id,
-      status: { $in: ['ACTIVE', 'PENDING'] },
-    })
-      .populate('userId', 'name email')
-      .sort({ createdAt: 1 })
-      .skip(skip)
-      .limit(limit);
+    // Chạy song song với bước kiểm tra quyền; kết quả chỉ được trả khi membership() thành công.
+    const [{ group }, members] = await Promise.all([
+      membership(groupId, req.user._id),
+      GroupMember.find({ groupId, status: { $in: ['ACTIVE', 'PENDING'] } })
+        .populate('userId', 'name email')
+        .sort({ createdAt: 1 })
+        .skip(skip)
+        .limit(limit),
+    ]);
     res.json({ data: members.filter((m) => m.userId).map((m) => memberDto(m, group.ownerId)) });
   })
 );
@@ -251,9 +253,9 @@ router.delete(
 router.get(
   '/groups/:groupId/tasks',
   asyncRoute(async (req, res) => {
-    const { group } = await membership(req.params.groupId, req.user._id);
+    const groupId = objectId(req.params.groupId, 'groupId');
     const { skip, limit } = pageOptions(req.query);
-    const filter = { groupId: group._id };
+    const filter = { groupId };
     if (req.query.status !== undefined) {
       if (typeof req.query.status !== 'string' || !TASK_STATUSES.includes(req.query.status))
         fail(400, 'VALIDATION_ERROR', 'Trạng thái lọc không hợp lệ.', [
@@ -262,7 +264,12 @@ router.get(
       filter.status = req.query.status;
     }
     if (req.query.assigneeId) filter.assigneeId = objectId(req.query.assigneeId, 'assigneeId');
-    res.json(data(await GroupTask.find(filter).sort({ dueAt: 1 }).skip(skip).limit(limit)));
+    // Chạy song song với bước kiểm tra quyền; kết quả chỉ được trả khi membership() thành công.
+    const [, tasks] = await Promise.all([
+      membership(groupId, req.user._id),
+      GroupTask.find(filter).sort({ dueAt: 1 }).skip(skip).limit(limit),
+    ]);
+    res.json(data(tasks));
   })
 );
 router.post(

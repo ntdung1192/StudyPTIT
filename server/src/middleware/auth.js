@@ -3,6 +3,8 @@ import { User } from '../models/User.js';
 import { asyncRoute, fail } from '../lib/http.js';
 
 export const requireAuth = asyncRoute(async (req, res, next) => {
+  // Các router cùng gắn ở /api/v1 đều chạy requireAuth; chỉ tra cứu User một lần mỗi request.
+  if (req.user) return next();
   const token = req.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) fail(401, 'UNAUTHENTICATED', 'Vui lòng đăng nhập.');
   let payload;

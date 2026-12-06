@@ -1,4 +1,4 @@
-# StudyFlow Pro – API Contract (MVP)
+# StudyFlow – API Contract (MVP)
 
 **Trạng thái:** Contract triển khai theo phạm vi MVP đã thống nhất; dùng chung với [requirements.md](./requirements.md) và [database-design.md](./database-design.md).
 **Base path:** `/api/v1`
@@ -123,7 +123,7 @@ Nếu còn task hoặc schedule liên kết, DELETE trả `409 SUBJECT_IN_USE`.
 
 **Body tạo:** `{ "title": "Hoàn thành khóa học", "description": "...", "dueAt": "2026-12-20T00:00:00.000Z" }`.
 
-Tiến độ nhập thủ công qua PATCH, là số nguyên 0–100. API trả `status` suy ra (`COMPLETED` khi progress=100, còn lại `ACTIVE`); không lưu status riêng trong DB.
+Mục tiêu có thể kèm `items` (mảng `{title, done}`, tối đa 50 việc); khi có `items`, server tự tính tiến độ = số việc đã xong / tổng số việc (làm tròn). Chưa có `items` thì tiến độ nhập tay qua PATCH, là số nguyên 0–100. API trả `status` suy ra (`COMPLETED` khi progress=100, còn lại `ACTIVE`); không lưu status riêng trong DB.
 
 ## 7. Thời gian rảnh
 

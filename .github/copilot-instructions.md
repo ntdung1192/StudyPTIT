@@ -2,7 +2,7 @@
 
 Read the root AGENTS.md before making changes.
 
-Follow the StudyFlow Pro architecture and existing coding conventions.
+Follow the StudyFlow architecture and existing coding conventions.
 
 Do not invent API endpoints, database fields or business rules.
 Check existing code and project documentation first.
