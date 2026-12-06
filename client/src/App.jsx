@@ -9,6 +9,7 @@ import GroupsPage from './features/groups/pages/GroupsPage';
 import GoalsPage from './features/personal/pages/GoalsPage';
 import SubjectsPage from './features/personal/pages/SubjectsPage';
 import TasksPage from './features/personal/pages/TasksPage';
+import ProfilePage from './features/auth/pages/ProfilePage';
 import AppLayout from './layouts/AppLayout';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/groups" element={<GroupsPage />} />
             <Route path="/groups/:groupId" element={<GroupDetailPage />} />
             <Route path="/analytics" element={<WorkspacePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
