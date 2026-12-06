@@ -221,8 +221,8 @@ export default function PlannerDrawer({
             </div>
             <p className="gp-hint">
               Tối đa {MAX_PLANNER_DAYS} ngày. Planner xếp các công việc chưa hoàn thành có hạn đến
-              hết ngày kết thúc vào khung giờ rảnh, trước hạn nộp và không trùng lịch hiện có. Gợi ý
-              chưa được lưu cho đến khi bạn xác nhận.
+              hết ngày kết thúc (bỏ qua công việc đã có buổi học) vào khung giờ rảnh, trước hạn nộp
+              và không trùng lịch hiện có. Gợi ý chưa được lưu cho đến khi bạn xác nhận.
             </p>
             {availabilityCount === 0 ? (
               <div className="sc-state sc-state-warn">
