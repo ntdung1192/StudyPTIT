@@ -1,5 +1,5 @@
 const API_BASE = '/api/v1';
-const TOKEN_KEY = 'studyflow.token';
+const TOKEN_KEY = 'studyptit.token';
 let unauthorizedHandler = null;
 
 export class ApiError extends Error {

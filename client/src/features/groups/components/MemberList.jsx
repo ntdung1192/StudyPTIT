@@ -91,7 +91,7 @@ export default function MemberList({ groupId, members, currentUserId, isOwner, o
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="Email của người cần mời (đã có tài khoản StudyFlow)"
+            placeholder="Email của người cần mời (đã có tài khoản StudyPTIT)"
             aria-label="Email người được mời"
           />
           <button type="submit" className="gp-btn gp-btn-primary" disabled={isInviting}>

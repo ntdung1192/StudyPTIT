@@ -47,7 +47,7 @@ export default function AnalyticsPage() {
     <main className="workspace-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">STUDYFLOW</p>
+          <p className="eyebrow">STUDYPTIT</p>
           <h1>Thống kê học tập</h1>
           <p className="page-description">
             Theo dõi thời gian học, tỉ lệ hoàn thành công việc, tiến độ mục tiêu và hoạt động nhóm.

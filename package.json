@@ -1,5 +1,5 @@
 {
-  "name": "studyflow",
+  "name": "studyptit",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -13,16 +13,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ntdung1192/Studyflow.git"
+    "url": "git+https://github.com/ntdung1192/StudyPTIT.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/ntdung1192/Studyflow/issues"
+    "url": "https://github.com/ntdung1192/StudyPTIT/issues"
   },
-  "homepage": "https://github.com/ntdung1192/Studyflow#readme",
+  "homepage": "https://github.com/ntdung1192/StudyPTIT#readme",
   "devDependencies": {
     "concurrently": "^9.2.5",
     "prettier": "^3.10.1"

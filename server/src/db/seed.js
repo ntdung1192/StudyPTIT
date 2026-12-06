@@ -22,7 +22,7 @@ try {
     { email },
     {
       $set: {
-        name: 'StudyFlow Demo',
+        name: 'StudyPTIT Demo',
         email,
         timeZone: 'Asia/Ho_Chi_Minh',
         passwordHash: await bcrypt.hash(password, 12),
