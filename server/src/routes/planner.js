@@ -19,7 +19,7 @@ router.post(
       timeZone
     );
 
-    const [tasks, availability, schedules] = await Promise.all([
+    const [tasks, availability, schedules, scheduledTaskIds] = await Promise.all([
       Task.find({
         ownerId: req.user._id,
         status: { $in: ['TODO', 'IN_PROGRESS'] },
@@ -31,6 +31,8 @@ router.post(
         startsAt: { $lt: rangeEndUtc },
         endsAt: { $gt: rangeStartUtc },
       }).sort({ startsAt: 1 }),
+      // Tasks with any linked session (any date) were already planned; don't suggest them again.
+      Schedule.distinct('taskId', { ownerId: req.user._id, taskId: { $ne: null } }),
     ]);
 
     const result = buildPlannerSuggestions({
@@ -39,6 +41,7 @@ router.post(
       tasks,
       availability,
       schedules,
+      scheduledTaskIds,
       timeZone,
     });
 

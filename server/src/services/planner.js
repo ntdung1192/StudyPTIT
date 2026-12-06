@@ -82,9 +82,11 @@ export function buildPlannerSuggestions({
   tasks,
   availability,
   schedules,
+  scheduledTaskIds = [],
   timeZone = 'Asia/Ho_Chi_Minh',
   now = new Date(),
 }) {
+  const alreadyScheduled = new Set(scheduledTaskIds.map(String));
   const busy = schedules
     .map((item) => ({ start: new Date(item.startsAt), end: new Date(item.endsAt) }))
     .sort((a, b) => a.start - b.start);
@@ -93,6 +95,7 @@ export function buildPlannerSuggestions({
 
   for (const task of tasks) {
     const taskId = String(task._id ?? task.id);
+    if (alreadyScheduled.has(taskId)) continue;
     const dueAt = new Date(task.dueAt);
     const durationMs = task.estimatedMinutes * 60000;
 
