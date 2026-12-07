@@ -1,12 +1,18 @@
+import { createHash, randomBytes } from 'node:crypto';
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 import { asyncRoute, fail, requiredString } from '../lib/http.js';
-import { loginLimiter } from '../lib/loginLimiter.js';
+import { createLoginLimiter, loginLimiter } from '../lib/loginLimiter.js';
+import { mailer } from '../lib/mailer.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
+const RESET_TTL_MINUTES = 30;
+// Mỗi IP + email chỉ được xin 3 link trong 15 phút, tránh bị dùng để spam hộp thư người khác.
+const forgotLimiter = createLoginLimiter({ maxFailures: 3 });
+const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const publicUser = (user) => ({
   id: String(user._id),
   name: user.name,
@@ -25,6 +31,11 @@ const validNewPassword = (value, field = 'password') => {
     ]);
   return value;
 };
+const escapeHtml = (value) =>
+  value.replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]
+  );
 const validTimeZone = (value) => {
   try {
     new Intl.DateTimeFormat('en', { timeZone: value }).format();
@@ -94,6 +105,73 @@ router.post(
   requireAuth,
   asyncRoute(async (req, res) => {
     await User.updateOne({ _id: req.user._id }, { $inc: { tokenVersion: 1 } });
+    res.status(204).end();
+  })
+);
+
+// Luôn trả cùng một câu trả lời để không lộ email nào đã đăng ký.
+router.post(
+  '/forgot-password',
+  asyncRoute(async (req, res) => {
+    const email = requiredString(req.body.email, 'email', 254).toLowerCase();
+    const limitKey = `${req.ip}|${email}`;
+    const retryAfter = forgotLimiter.retryAfterSeconds(limitKey);
+    if (retryAfter) {
+      res.set('Retry-After', String(retryAfter));
+      fail(
+        429,
+        'TOO_MANY_ATTEMPTS',
+        `Bạn đã yêu cầu quá nhiều lần. Thử lại sau ${Math.ceil(retryAfter / 60)} phút.`
+      );
+    }
+    forgotLimiter.recordFailure(limitKey);
+    const user = await User.findOne({ email });
+    if (user) {
+      const token = randomBytes(32).toString('hex');
+      user.resetPasswordHash = sha256(token);
+      user.resetPasswordExpires = new Date(Date.now() + RESET_TTL_MINUTES * 60 * 1000);
+      await user.save();
+      const appUrl = (process.env.APP_URL || 'http://localhost:5173').replace(/\/+$/, '');
+      const link = `${appUrl}/reset-password?token=${token}`;
+      // Không chờ gửi xong: thời gian phản hồi giống nhau dù email có tồn tại hay không.
+      mailer
+        .send({
+          to: user.email,
+          subject: 'Đặt lại mật khẩu StudyPTIT',
+          text: `Chào ${user.name},\n\nBấm vào link sau để đặt mật khẩu mới (hết hạn sau ${RESET_TTL_MINUTES} phút):\n${link}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.`,
+          html: `<p>Chào ${escapeHtml(user.name)},</p><p>Bấm vào link sau để đặt mật khẩu mới (hết hạn sau ${RESET_TTL_MINUTES} phút):</p><p><a href="${link}">Đặt lại mật khẩu</a></p><p>Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>`,
+        })
+        .catch((err) => console.error('[mail] Gửi email đặt lại mật khẩu thất bại:', err.message));
+    }
+    res.json({
+      data: { message: 'Nếu email đã đăng ký, bạn sẽ nhận được link đặt lại mật khẩu.' },
+    });
+  })
+);
+
+router.post(
+  '/reset-password',
+  asyncRoute(async (req, res) => {
+    const token = req.body.token;
+    validNewPassword(req.body.password);
+    const user =
+      typeof token === 'string' && token
+        ? await User.findOne({
+            resetPasswordHash: sha256(token),
+            resetPasswordExpires: { $gt: new Date() },
+          })
+        : null;
+    if (!user)
+      fail(
+        400,
+        'INVALID_RESET_TOKEN',
+        'Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Hãy yêu cầu link mới.'
+      );
+    user.passwordHash = await bcrypt.hash(req.body.password, 12);
+    user.tokenVersion += 1;
+    user.resetPasswordHash = undefined;
+    user.resetPasswordExpires = undefined;
+    await user.save();
     res.status(204).end();
   })
 );

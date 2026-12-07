@@ -15,6 +15,9 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     // Tăng lên khi đăng xuất hoặc đổi mật khẩu: mọi token cũ mang số cũ sẽ bị từ chối.
     tokenVersion: { type: Number, required: true, default: 0, min: 0 },
+    // Quên mật khẩu: chỉ lưu SHA-256 của mã trong link gửi qua email, kèm hạn dùng.
+    resetPasswordHash: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
     // Chỉ dùng làm khóa ghi trong transaction để các request tạo lịch của cùng người chạy lần lượt.
     scheduleLock: { type: Number, default: 0, select: false },
   },

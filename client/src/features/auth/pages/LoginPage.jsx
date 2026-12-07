@@ -12,6 +12,7 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const destination = location.state?.from?.pathname || '/dashboard';
+  const notice = location.state?.notice;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -33,6 +34,11 @@ export default function LoginPage() {
       <h2 className="auth-title">Đăng nhập</h2>
 
       <form className="auth-form" onSubmit={handleSubmit}>
+        {notice && !error ? (
+          <p className="auth-success" role="status">
+            {notice}
+          </p>
+        ) : null}
         {error ? (
           <p className="auth-error" role="alert">
             {error}
@@ -66,6 +72,10 @@ export default function LoginPage() {
             required
           />
         </div>
+
+        <p className="auth-forgot">
+          <Link to="/forgot-password">Quên mật khẩu?</Link>
+        </p>
 
         <button className="btn-primary auth-submit" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}

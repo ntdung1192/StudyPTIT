@@ -12,14 +12,16 @@ Contract triển khai: [`api-contract.md`](./api-contract.md). Base path là `/a
 
 ## Auth
 
-| Method | Path             | Body                              | Auth  | Thành công                                         |
-| ------ | ---------------- | --------------------------------- | ----- | -------------------------------------------------- |
-| POST   | `/auth/register` | `{name,email,password,timeZone?}` | Không | `201 {data:{user:{id,name,email,timeZone}}}`       |
-| POST   | `/auth/login`    | `{email,password}`                | Không | `200 {data:{user:{id,name,email,timeZone},token}}` |
-| GET    | `/auth/me`       | —                                 | 🔒    | `{data:{user:{id,name,email,timeZone}}}`           |
-| PATCH  | `/auth/me`       | `{name? ,timeZone?}`              | 🔒    | `{data:{user}}`                                    |
+| Method | Path                    | Body                              | Auth  | Thành công                                                                     |
+| ------ | ----------------------- | --------------------------------- | ----- | ------------------------------------------------------------------------------ |
+| POST   | `/auth/register`        | `{name,email,password,timeZone?}` | Không | `201 {data:{user:{id,name,email,timeZone}}}`                                   |
+| POST   | `/auth/login`           | `{email,password}`                | Không | `200 {data:{user:{id,name,email,timeZone},token}}`                             |
+| GET    | `/auth/me`              | —                                 | 🔒    | `{data:{user:{id,name,email,timeZone}}}`                                       |
+| PATCH  | `/auth/me`              | `{name? ,timeZone?}`              | 🔒    | `{data:{user}}`                                                                |
+| POST   | `/auth/forgot-password` | `{email}`                         | Không | `200 {data:{message}}` (luôn giống nhau, gửi link qua Gmail nếu email tồn tại) |
+| POST   | `/auth/reset-password`  | `{token,password}`                | Không | `204`; link hết hạn sau 30 phút, chỉ dùng một lần, thu hồi mọi token cũ        |
 
-Email phải hợp lệ; mật khẩu tối thiểu 8 ký tự. Múi giờ mặc định `Asia/Ho_Chi_Minh` và phải là mã IANA hợp lệ. Lỗi thường gặp: `400 VALIDATION_ERROR`, `401 INVALID_CREDENTIALS`, `409 EMAIL_ALREADY_EXISTS`.
+Email phải hợp lệ; mật khẩu tối thiểu 8 ký tự. Múi giờ mặc định `Asia/Ho_Chi_Minh` và phải là mã IANA hợp lệ. Lỗi thường gặp: `400 VALIDATION_ERROR`, `401 INVALID_CREDENTIALS`, `409 EMAIL_ALREADY_EXISTS`, `400 INVALID_RESET_TOKEN`, `429 TOO_MANY_ATTEMPTS` (quá 3 lần xin link trong 15 phút). Gửi mail cần `GMAIL_USER`, `GMAIL_APP_PASSWORD` (App Password của Google) và `APP_URL` trong `server/.env`; thiếu cấu hình thì server in link ra console.
 
 ## Dữ liệu cá nhân
 

@@ -14,6 +14,7 @@ process.env.JWT_SECRET ||= 'test-secret-key-for-studyptit-unit-tests-12345';
 const { default: app } = await import('./app.js');
 const { GroupMember } = await import('./models/GroupMember.js');
 const { GroupTask } = await import('./models/GroupTask.js');
+const { mailer } = await import('./lib/mailer.js');
 
 const call = (method, url, { token, body } = {}) =>
   invokeApp(app, {
@@ -123,6 +124,51 @@ describe('API integration (MongoDB thật)', { skip: !uri && 'chưa đặt TEST_
         body: { email: user.email, password: 'MatKhauMoi456!' },
       });
       assert.equal(relogin.status, 200);
+    });
+    it('quên mật khẩu: gửi link qua email, đặt mật khẩu mới, link chỉ dùng một lần', async () => {
+      const user = await newUser();
+      const sent = [];
+      const originalSend = mailer.send;
+      mailer.send = async (mail) => sent.push(mail);
+      try {
+        const unknown = await call('POST', '/auth/forgot-password', {
+          body: { email: 'khongtontai@integration.test' },
+        });
+        assert.equal(unknown.status, 200);
+        assert.equal(sent.length, 0);
+
+        const asked = await call('POST', '/auth/forgot-password', {
+          body: { email: user.email.toUpperCase() },
+        });
+        assert.equal(asked.status, 200);
+        assert.equal(asked.json.data.message, unknown.json.data.message);
+        assert.equal(sent.length, 1);
+        assert.equal(sent[0].to, user.email);
+        const token = sent[0].text.match(/token=([0-9a-f]{64})/)[1];
+
+        const bad = await call('POST', '/auth/reset-password', {
+          body: { token: 'a'.repeat(64), password: 'MatKhauMoi456!' },
+        });
+        assert.equal(bad.status, 400);
+        assert.equal(bad.json.error.code, 'INVALID_RESET_TOKEN');
+
+        const reset = await call('POST', '/auth/reset-password', {
+          body: { token, password: 'MatKhauMoi456!' },
+        });
+        assert.equal(reset.status, 204, reset.text);
+        assert.equal((await call('GET', '/auth/me', { token: user.token })).status, 401);
+        const relogin = await call('POST', '/auth/login', {
+          body: { email: user.email, password: 'MatKhauMoi456!' },
+        });
+        assert.equal(relogin.status, 200);
+
+        const reused = await call('POST', '/auth/reset-password', {
+          body: { token, password: 'MatKhauKhac789!' },
+        });
+        assert.equal(reused.status, 400);
+      } finally {
+        mailer.send = originalSend;
+      }
     });
   });
 
